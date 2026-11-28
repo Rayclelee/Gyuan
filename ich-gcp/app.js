@@ -55,6 +55,7 @@ function updatePracticeColors(){
 }
 
 let current=sentences[0],recordingSession,recordUrl,audioGeneration=0,busy=false,activeRecording=false,toastTimer;
+let transcriptionController;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function button(text,fn,cls='text-btn'){const e=el('button',cls,text);e.type='button';e.onclick=fn;return e}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3200)}
@@ -180,7 +181,7 @@ function renderClauses(available) {
 }
 function highlight(){updatePracticeColors();document.querySelectorAll('.clause').forEach(e=>e.classList.toggle('selected',e.dataset.clause===current.clause))}
 function selectSentence(s){if(busy||activeRecording){toast('请先结束当前录音。');return}stopSpeech();current=s;$('target').textContent=s.en;$('selectedLabel').textContent='当前练习 · '+s.group+(s.label===s.group?'':' · '+s.label);$('transcript').value='';$('feedback').replaceChildren();clearAudio();highlight();if(typeof renderWorkspace==='function')renderWorkspace();if(typeof renderOralCoach==='function')renderOralCoach();$('complete').textContent=state.done.includes(s.id)?'✓ 本句已完成':'✓ 标记本句已完成'}
-function clearAudio(){audioGeneration++;if(typeof analysisGeneration!=='undefined'){analysisGeneration++;lastRecordingBlob=null;clipEnd=null;$('rhythmFeedback').replaceChildren();$('analyzeRhythm').hidden=true}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}const audio=$('audio');if(!audio.paused)audio.pause();audio.removeAttribute('src');audio.hidden=true;$('download').hidden=true}
+function clearAudio(){audioGeneration++;transcriptionController?.abort();$('transcriptionStatus').hidden=true;$('transcriptionRetry').hidden=true;if(typeof analysisGeneration!=='undefined'){analysisGeneration++;lastRecordingBlob=null;clipEnd=null;$('rhythmFeedback').replaceChildren();$('analyzeRhythm').hidden=true}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}const audio=$('audio');if(!audio.paused)audio.pause();audio.removeAttribute('src');audio.hidden=true;$('download').hidden=true}
 function tokens(text) {
   return text.match(/[a-z]+(?:['’][a-z]+)?/gi) || [];
 }
@@ -314,8 +315,50 @@ function check() {
 const appleMobileRecording = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 if (appleMobileRecording) {
-  $('transcript').placeholder = '录音后可用手机英文键盘听写，或输入你实际读出的文字。';
+  $('transcript').placeholder = '录音结束后会自动尝试识别英文。也可以手动输入你实际读出的英文。';
 }
+
+async function transcribeRecording(blob) {
+  transcriptionController?.abort();
+  const controller = new AbortController();
+  transcriptionController = controller;
+  const {signal} = controller;
+  const status = $('transcriptionStatus');
+  const retry = $('transcriptionRetry');
+  const transcript = $('transcript');
+  const initialText = transcript.value;
+  const show = message => {
+    if (!signal.aborted) status.textContent = message;
+  };
+  retry.hidden = true;
+  status.hidden = false;
+  show('正在准备转换为英文文字…');
+  try {
+    const {transcribeAudio} = await import('./iphone-transcription.js?v=1');
+    if (signal.aborted) return;
+    const text = await transcribeAudio(blob, signal, stage => show(stage === 'loading'
+      ? '首次会加载约 45 MB 的英文识别文件。录音在手机上处理，可以先回放。'
+      : '正在将这段录音转换为英文文字…'));
+    if (signal.aborted) return;
+    if (!text) throw new Error('No text recognized');
+    if (transcript.value === initialText && !initialText.trim()) {
+      transcript.value = text;
+      show('已填入识别文字。可以核对后点击「检查漏词与用词」。');
+    } else {
+      show('录音识别完成，输入框保留你已填写的文字。');
+    }
+  } catch {
+    if (signal.aborted) return;
+    show('暂时无法从录音识别英文。可重试、用英文键盘听写，或手动输入。');
+    retry.hidden = false;
+  } finally {
+    if (transcriptionController === controller) transcriptionController = null;
+  }
+}
+
+$('transcriptionRetry').onclick = () => {
+  if (lastRecordingBlob) transcribeRecording(lastRecordingBlob);
+};
 
 function setRecordingStatus(message) {
   $('micStatus').textContent = message;
@@ -395,9 +438,8 @@ async function finishRecording(session) {
   download.download = 'gcp-' + session.sentence.clause + '-' + session.started + extension;
   download.hidden = false;
   $('analyzeRhythm').hidden = false;
-  resetRecording(session, appleMobileRecording
-    ? '录音完成，可回放或下载。可用手机英文键盘听写，或手动输入你实际读出的英文。'
-    : '录音完成，可回放或下载。');
+  resetRecording(session, '录音完成，可回放或下载。');
+  if (appleMobileRecording) transcribeRecording(blob);
   analyzeRecording(blob);
   markPracticed(session.sentence.id);
   state.attempts++;
@@ -556,6 +598,7 @@ const openHomeRecommendation = () => {
 $('homeStart').onclick = $('tryHomeSentence').onclick = openHomeRecommendation;
 renderHomeRecommendation();
 window.addEventListener('pagehide', () => {
+  transcriptionController?.abort();
   const session = recordingSession;
   if (session) {
     if (session.recorder?.state === 'recording') session.recorder.stop();

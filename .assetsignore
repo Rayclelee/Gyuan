@@ -1,4 +1,5 @@
 /study-sync-worker.mjs
+/prepare-asr-assets.sh
 /wrangler.jsonc
 /.gitignore
 /.git/
