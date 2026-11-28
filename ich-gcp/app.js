@@ -68,6 +68,7 @@ function save(){
   updatePracticeColors();
   if (typeof updateWorkspaceStatus === 'function') updateWorkspaceStatus();
   renderHomeEncouragement();
+  renderHomeRecommendation();
   if (!$('tasks').hidden) renderTasks();
 }
 function log(t){state.logs.unshift({text:t,time:Date.now()});state.logs=state.logs.slice(0,150);save()}
@@ -198,6 +199,22 @@ $('record').onclick=toggleRecording;$('model').onclick=()=>{if(activeRecording){
   toast(firstToday ? '今天的练习已记录，做得好！' : '学习进度已保存');
 };
 
+function nextUnpracticedSentence() {
+  const practiced = new Set(state.practiced);
+  return sentences.find(sentence => !practiced.has(sentence.id));
+}
+
+function renderHomeRecommendation() {
+  const next = nextUnpracticedSentence();
+  const excerpt = $('homeExcerptText');
+  $('homeExcerptRef').textContent = next ? 'ICH E6(R3) · ' + next.title : 'ICH E6(R3)';
+  excerpt.textContent = next?.en || '';
+  excerpt.hidden = !next;
+  $('tryHomeSentence').hidden = !next;
+  $('homeCourseComplete').hidden = Boolean(next);
+  $('homeStart').textContent = !next ? '按章节复习 →' : state.practiced.length ? '继续朗读 →' : '开始朗读 →';
+}
+
 function showStudyView(view) {
   document.querySelectorAll('.view').forEach(section => { section.hidden = section.id !== view; });
   document.querySelectorAll('[data-view]').forEach(item => {
@@ -208,23 +225,32 @@ function showStudyView(view) {
   });
   $('lessonIntro').hidden = view !== 'read';
   $('studyStats').hidden = view === 'home';
-  if (view === 'home') renderHomeEncouragement();
+  if (view === 'home') {
+    renderHomeEncouragement();
+    renderHomeRecommendation();
+  }
   if (view === 'words') renderSavedWords();
   if (view === 'tasks') renderTasks();
+}
+
+function navigateStudyView(view) {
+  showStudyView(view);
+  window.scrollTo(0, 0);
+  $(view).querySelector('h1, h2').focus({preventScroll:true});
 }
 
 document.querySelectorAll('[data-view], [data-study-open]').forEach(item => {
   item.onclick = event => {
     if (item.matches('a') && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
     event.preventDefault();
-    const view = item.dataset.view || item.dataset.studyOpen;
-    showStudyView(view);
-    window.scrollTo(0, 0);
-    $(view).querySelector('h1, h2').focus({preventScroll:true});
+    navigateStudyView(item.dataset.view || item.dataset.studyOpen);
   };
 });
-$('tryHomeSentence').onclick = () => {
-  const example = sentences.find(sentence => sentence.id === '10-0');
-  if (example) openReadingTask(example.chapter, example);
+const openHomeRecommendation = () => {
+  const next = nextUnpracticedSentence();
+  if (next) openReadingTask(next.chapter, next);
+  else navigateStudyView('read');
 };
+$('homeStart').onclick = $('tryHomeSentence').onclick = openHomeRecommendation;
+renderHomeRecommendation();
 window.addEventListener('pagehide',()=>{stopRecording();stream?.getTracks().forEach(t=>t.stop());stopSpeech()});selectSentence(current);stats();

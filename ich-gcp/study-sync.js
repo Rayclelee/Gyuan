@@ -49,6 +49,7 @@ function refreshProgressViews() {
   updateWorkspaceStatus();
   renderSavedWords();
   renderHomeEncouragement();
+  renderHomeRecommendation();
   if (!$('tasks').hidden) renderTasks();
   $('complete').textContent = state.done.includes(current.id) ? '✓ 本句已完成' : '✓ 标记本句已完成';
 }

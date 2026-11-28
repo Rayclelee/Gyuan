@@ -121,7 +121,7 @@ function renderTaskProgress() {
   const done = sentences.filter(item => learned.has(item.id)).length;
   $('taskTotal').textContent = '全篇已练 ' + done + ' 句 · 未练 ' + (sentences.length - done) + ' 句';
   $('taskContinue').onclick = () => {
-    const next = sentences.find(item => !learned.has(item.id)) || sentences[0];
+    const next = nextUnpracticedSentence() || sentences[0];
     openReadingTask(next.chapter, next);
   };
   $('taskContinue').textContent = done < sentences.length ? '开始练一句 →' : '复习一句 →';
