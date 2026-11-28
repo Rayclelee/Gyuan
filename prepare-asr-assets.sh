@@ -19,7 +19,7 @@ fetch() {
 
 fetch "https://registry.npmjs.org/@huggingface/transformers/-/transformers-$transformers_version.tgz" "$scratch/transformers.tgz"
 fetch "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-$onnx_version.tgz" "$scratch/onnx.tgz"
-tar -xOzf "$scratch/transformers.tgz" package/dist/transformers.web.min.js > "$scratch/runtime/transformers.js"
+tar -xOzf "$scratch/transformers.tgz" package/dist/transformers.min.js > "$scratch/runtime/transformers.js"
 tar -xOzf "$scratch/transformers.tgz" package/LICENSE > "$scratch/runtime/LICENSE-transformers.txt"
 for file in ort-wasm-simd-threaded.mjs ort-wasm-simd-threaded.wasm; do
   tar -xOzf "$scratch/onnx.tgz" "package/dist/$file" > "$scratch/runtime/$file"
