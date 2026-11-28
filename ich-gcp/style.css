@@ -122,3 +122,14 @@
 .task-progress-row button { flex-shrink: 0; }
 
 #syncLogin { text-decoration: none; display: inline-block; }
+.sync-options { display: grid; gap: 12px; }
+.sync-option { padding: 14px 16px; background: #f5f8f2; border: 1px solid var(--line); border-radius: 8px; }
+.sync-option h4, .sync-option p { margin: 0 0 8px; }
+.sync-option .controls { flex-wrap: wrap; }
+.backup-steps { margin: 14px 0; padding-inline-start: 24px; }
+.backup-steps li { padding-inline-start: 4px; }
+.backup-steps li + li { margin-top: 14px; }
+.backup-steps li::marker { color: #355d3d; font-weight: 700; }
+.backup-steps p { margin: 3px 0 8px; }
+.sync-option > :last-child { margin-bottom: 0; }
+.backup-message[data-error="true"] { color: #8c4323; }

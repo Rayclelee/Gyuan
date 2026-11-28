@@ -53,7 +53,9 @@ function refreshProgressViews() {
 }
 
 function setSyncMessage(message) {
-  $('syncMessage').textContent = message;
+  const status = $('syncMessage');
+  status.hidden = false;
+  status.textContent = message;
 }
 function resumeSetting(enabled) {
   try {
@@ -90,6 +92,7 @@ async function openSyncAccount(showTasks = false) {
     serverState = remote;
     profile = {id:remote.id, email:remote.email, local};
     resumeSetting(true);
+    $('guestBackup').hidden = true;
     $('syncLogin').hidden = true;
     $('syncImport').hidden = !syncFields.some(key => local[key].length) && !local.savedWords.length;
     $('syncRetry').hidden = false;
@@ -180,6 +183,94 @@ $('syncExit').onclick = () => {
   resumeSetting(false);
   location.assign('/cdn-cgi/access/logout');
 };
+
+const backupFormat = 'ich-gcp-study-records';
+const backupVersion = 1;
+const backupFile = $('backupFile');
+
+function showBackupMessage(message, isError = false) {
+  const status = $('backupMessage');
+  status.dataset.error = String(isError);
+  status.hidden = false;
+  status.textContent = message;
+}
+
+function readStudyBackup(contents) {
+  const backup = JSON.parse(contents);
+  const data = backup?.data;
+  const validId = id => typeof id === 'string' && /^[a-z0-9.-]{1,90}$/i.test(id);
+  const validDate = day => {
+    if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+    const date = new Date(day + 'T00:00:00Z');
+    return Number.isFinite(+date) && studyDateKey(date) === day && isWeekday(date);
+  };
+  if (backup?.format !== backupFormat || backup.version !== backupVersion || !data ||
+      !Array.isArray(data.practiced) || !data.practiced.every(validId) ||
+      !Array.isArray(data.done) || !data.done.every(validId) ||
+      !Array.isArray(data.studyCheckins) || !data.studyCheckins.every(validDate) ||
+      !Array.isArray(data.savedWords) || !data.savedWords.every(entry =>
+        typeof entry?.word === 'string' && entry.word.length <= 120 &&
+        /^[a-z]+(?:['’-][a-z]+)*$/.test(entry.word) && validId(entry.sentenceId))) {
+    throw Error('Invalid study backup');
+  }
+  return data;
+}
+
+function mergeStudyBackup(local, backup) {
+  const practiced = [...new Set([...local.practiced, ...backup.practiced, ...backup.done])];
+  const done = [...new Set([...local.done, ...backup.done])];
+  const studyCheckins = [...new Set([...local.studyCheckins, ...backup.studyCheckins])].sort();
+  const words = new Map(local.savedWords.map(entry => [entry.word, entry]));
+  for (const {word, sentenceId} of backup.savedWords) {
+    if (!words.has(word)) words.set(word, {word, sentenceId});
+  }
+  return {practiced, done, studyCheckins, savedWords: [...words.values()]};
+}
+
+$('backupDownload').onclick = () => {
+  if (profile) return;
+  const data = snapshotProgress(state);
+  const backup = {format:backupFormat, version:backupVersion, data};
+  const file = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = el('a');
+  link.href = url;
+  link.download = 'ICH-GCP-学习记录-' + studyDateKey(studyDate()) + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showBackupMessage('下载已发起，请在浏览器的下载列表中查看备份文件。');
+};
+
+$('backupImport').onclick = () => backupFile.click();
+backupFile.onchange = async () => {
+  const file = backupFile.files[0];
+  backupFile.value = '';
+  if (!file || profile) return;
+
+  let backup;
+  try {
+    if (file.size > 2_000_000) throw Error('Backup too large');
+    backup = readStudyBackup(await file.text());
+  } catch {
+    showBackupMessage('无法导入。请选择由本站下载的学习记录备份文件。', true);
+    return;
+  }
+  if (profile) return;
+
+  const merged = mergeStudyBackup(snapshotProgress(state), backup);
+  try {
+    localStorage.setItem('gcp-studio-v1', JSON.stringify({...state, ...merged}));
+  } catch {
+    showBackupMessage('当前浏览器无法保存记录。请保留备份文件，解除浏览器的存储限制后再试。', true);
+    return;
+  }
+  replaceProgress(merged);
+  refreshProgressViews();
+  showBackupMessage('导入成功。练习进度、工作日打卡和个人词库已合并到当前浏览器。');
+};
+
 window.addEventListener('online', () => { if (profile && syncFailed) flushProgress(); });
 window.addEventListener('beforeunload', event => {
   if (profile && (inFlight || hasChanges(buildProgressPatch(serverState.data,snapshotProgress(state))))) {
