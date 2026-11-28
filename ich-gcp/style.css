@@ -133,3 +133,38 @@
 .backup-steps p { margin: 3px 0 8px; }
 .sync-option > :last-child { margin-bottom: 0; }
 .backup-message[data-error="true"] { color: #8c4323; }
+
+#home { max-width: 1060px; margin: clamp(22px, 5vw, 56px) 0 0; }
+#lessonIntro { padding-bottom: 16px; }
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 46px);
+  padding: clamp(20px, 4vw, 46px);
+  background: #e8efe4;
+  border: 1px solid #d5e1d1;
+  border-radius: 16px;
+}
+.home-lead h1 { margin: 0; font-size: clamp(29px, 5vw, 48px); font-weight: 650; line-height: 1.15; }
+.home-lead p { margin: 16px 0 20px; color: #405a48; font-size: 15px; }
+.home-hero button, .home-checkin button { font-size: 13px; }
+.home-excerpt { padding: clamp(16px, 3vw, 25px); background: #fcfdf9; border-radius: 10px; }
+.home-excerpt-ref { margin: 0; color: #4f6d52; font-size: 11px; font-weight: 700; }
+.home-excerpt blockquote { margin: 10px 0 16px; font-size: clamp(19px, 2.3vw, 25px); line-height: 1.45; }
+.home-panel { margin-top: 14px; padding: clamp(16px, 3vw, 25px); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.home-panel h2 { margin: 0 0 8px; font-weight: 650; }
+.home-panel p { margin: 0; }
+.home-checkin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.home-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; padding-inline-start: 22px; margin: 14px 0 0; }
+.home-guide li::marker { color: #355d3d; font-weight: 700; }
+.home-guide h3, .home-sync h3 { margin: 0 0 5px; font-size: 14px; }
+.home-feedback a { display: inline-block; margin-top: 6px; color: var(--green); overflow-wrap: anywhere; }
+.home-sync .sync-option p { margin-bottom: 8px; }
+.home-sync .sync-option p:last-child { margin-bottom: 0; }
+#syncTitle { scroll-margin-top: 20px; }
+@media (max-width: 650px) {
+  .home-hero, .home-guide { grid-template-columns: 1fr; }
+  .studio-sidebar nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .studio-sidebar nav button { padding-inline: 1px; text-align: center; }
+}

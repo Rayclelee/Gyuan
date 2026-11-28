@@ -48,6 +48,7 @@ function refreshProgressViews() {
   updatePracticeColors();
   updateWorkspaceStatus();
   renderSavedWords();
+  renderHomeEncouragement();
   if (!$('tasks').hidden) renderTasks();
   $('complete').textContent = state.done.includes(current.id) ? '✓ 本句已完成' : '✓ 标记本句已完成';
 }
@@ -81,8 +82,13 @@ async function syncRequest(options = {}) {
   return response.json();
 }
 
-async function openSyncAccount(showTasks = false) {
+async function openSyncAccount(focusSync = false) {
   setSyncMessage('正在读取云端学习记录…');
+  if (focusSync) {
+    showStudyView('home');
+    $('syncTitle').focus({preventScroll:true});
+    $('syncTitle').scrollIntoView({block:'start'});
+  }
   try {
     const remote = await syncRequest();
     const local = snapshotProgress(state);
@@ -100,7 +106,6 @@ async function openSyncAccount(showTasks = false) {
     $('count').nextElementSibling.textContent = '本次打开练习';
     setSyncMessage('已登录 ' + profile.email + '。云端记录已载入。');
     refreshProgressViews();
-    if (showTasks) showStudyView('tasks');
   } catch (error) {
     resumeSetting(false);
     setSyncMessage(error.expired ? '登录已失效，请重新登录。' : '同步暂不可用，可以继续在本机学习。');

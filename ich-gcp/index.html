@@ -1,10 +1,51 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICH GCP 英语朗读与学习</title><link rel="stylesheet" href="style.css?v=2"><body><aside class="studio-sidebar"><a class="brand" href="#">gcp<span> / studio</span></a><div class="eyebrow">YOUR LEARNING SPACE</div><nav><button class="active" data-view="read">◫　原文学习</button><button data-view="tasks">✓　学习任务</button><button data-view="words">◇　个人词库</button></nav><div class="voice-settings"><label for="voice">示范声音</label><select id="voice"><option value="">正在载入英语声音…</option></select><button id="voicePreview" class="text-btn">▶ 试听声音</button><p id="voiceHint" class="note" role="status">整句连贯朗读，按原文标点自然停顿。</p></div><div class="aside-bottom">ICH E6(R3)<p>每天一点，让专业表达更自然。</p>R　Personal workspace</div></aside><main><section class="intro" id="lessonIntro"><div class="eyebrow">READ. LISTEN. MAKE IT YOURS.</div><h1>ICH GCP 英语朗读与学习</h1><p>从一条原文开始，听、读、练，积累你的临床研究英语。</p><div id="chapterHome"></div></section><div class="stats"><div><strong id="done">0</strong><span>已完成句子</span></div><div><strong id="count">0</strong><span>累计练习</span></div><div><strong id="savedWordCount">0</strong><span>已收藏词汇</span></div></div><section id="read" class="view"><div class="section-head"><div><div class="eyebrow">CURRENT LESSON · 01</div><h2>ICH E6(R3) 原文练习</h2></div><label>朗读速度 <select id="rate"><option value="0.7">0.7×</option><option value="0.85">0.85× 慢速</option><option value="1" selected>1× 自然语速</option></select></label></div><div class="lesson-meta">ICH E6(R3) · 指南正文、附件及附录</div><div class="progress-legend"><span><i></i>已练习 · 浅绿色</span><span><i class="unpracticed"></i>未练习 · 白色</span></div><div class="layout"><div><div class="toolbar"><span>官方英文原文 · 中文按需显示</span><button id="listenAll" class="text-btn">▶ 连续朗读</button><button id="stopAll" class="text-btn">停止</button></div><div id="clauses"></div><div class="source">英语原文 © ICH。来源：<a href="https://database.ich.org/sites/default/files/ICH_E6%28R3%29_Step4_FinalGuideline_2025_0106.pdf" target="_blank" rel="noopener noreferrer">ICH E6(R3) 正式版（2025-01-06）</a>、<a href="https://database.ich.org/sites/default/files/ICH_E6%28R3%29_Annex%202_Guideline_Step%204_2026_0603_0.pdf" target="_blank" rel="noopener noreferrer">附件 2 正式版（2026-06-03）</a>。原文已按练习需要分段，表格请核对原版版式。<br>中文为非官方学习译文，部分内容由机器翻译，仅供学习参考。</div></div><section class="practice" tabindex="0" aria-label="朗读练习与检查结果，可上下滚动"><div class="eyebrow">YOUR READING CORNER</div><h2>一句一句，练到自然。</h2><p id="selectedLabel"></p><blockquote id="target" lang="en"></blockquote><p class="note word-lookup-hint">双击英文单词可查释义、听发音并收藏。</p><div class="practice-actions"><button id="model" class="secondary">▶ 听示范</button><button id="record" class="primary">● 开始录音</button></div><div id="micStatus" role="status" aria-live="polite">录音保留在本次页面中，可回放或下载。</div><audio id="audio" controls hidden></audio><a id="download" hidden>下载录音</a><label class="input-label" for="transcript">朗读识别文字 / 手动输入</label><textarea id="transcript" placeholder="支持语音识别的浏览器会自动填入；也可以输入你实际读出的文字。"></textarea><button id="check" class="secondary full">检查漏词与用词</button><div id="feedback" role="status" aria-live="polite"></div><div id="oralCoach"></div><button id="analyzeRhythm" class="secondary full" hidden>分析录音节奏</button><div id="rhythmFeedback" role="status" aria-live="polite"></div><button id="complete" class="text-btn full">✓ 标记本句已完成</button><p class="note">文字对比可辅助发现漏读、重复与用词差异，不提供音素、重音或语调评分。语音识别可能使用浏览器的在线服务；录音需允许麦克风。</p></section></div></section><section id="words" class="view" hidden><h2>个人词库</h2><div id="savedWordGrid" class="saved-word-grid"></div></section><section id="tasks" class="view" hidden>
-  <h2>学习任务</h2>
-  <section class="task-panel" aria-labelledby="syncTitle">
-    <h3 id="syncTitle">跨设备同步</h3>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICH GCP 英语朗读与学习</title><link rel="stylesheet" href="style.css?v=3"><body><aside class="studio-sidebar"><a class="brand" href="./" data-study-open="home">gcp<span> / studio</span></a><div class="eyebrow">YOUR LEARNING SPACE</div><nav aria-label="主要导航"><button class="active" data-view="home" aria-current="page">首页</button><button data-view="read">◫　原文学习</button><button data-view="tasks">✓　学习任务</button><button data-view="words">◇　个人词库</button></nav><div class="voice-settings"><label for="voice">示范声音</label><select id="voice"><option value="">正在载入英语声音…</option></select><button id="voicePreview" class="text-btn">▶ 试听声音</button><p id="voiceHint" class="note" role="status">整句连贯朗读，按原文标点自然停顿。</p></div><div class="aside-bottom">ICH E6(R3)<p>每天一点，让专业表达更自然。</p>R　Personal workspace</div></aside><main>
+<section id="home" class="view" aria-labelledby="homeTitle">
+  <div class="home-hero">
+    <div class="home-lead">
+      <h1 id="homeTitle" tabindex="-1">ICH GCP 英语朗读与学习</h1>
+      <p>从一句 ICH E6(R3) 官方英文原文开始。先听一遍，再开口读一遍。每天练一句，就能慢慢熟悉临床研究英语。</p>
+      <button class="primary" data-study-open="read">开始朗读 →</button>
+    </div>
+    <div class="home-excerpt">
+      <p class="home-excerpt-ref" lang="en">ICH E6(R3) · Principle 10</p>
+      <blockquote lang="en">Roles and responsibilities in clinical trials should be clear and documented appropriately.</blockquote>
+      <button class="secondary" id="tryHomeSentence">跟读这句 →</button>
+    </div>
+  </div>
+  <section class="home-panel home-checkin" aria-labelledby="homeCheckinTitle">
+    <div>
+      <h2 id="homeCheckinTitle">每天读一句</h2>
+      <p id="homeCheckinMessage" role="status"></p>
+    </div>
+    <button class="secondary" data-study-open="tasks">查看打卡</button>
+  </section>
+  <section class="home-panel" aria-labelledby="homeGuide">
+    <h2 id="homeGuide">三步开始练习</h2>
+    <ol class="home-guide">
+      <li>
+        <h3>选一章，听一句</h3>
+        <p>在「原文学习」选章节和句子。先听示范，再跟读。需要时可展开中文学习译文。</p>
+      </li>
+      <li>
+        <h3>录一遍，回听检查</h3>
+        <p>录下自己的朗读，回放对比。可检查漏词与用词，也可以按句段练习节奏和重音。</p>
+      </li>
+      <li>
+        <h3>标记完成，收藏生词</h3>
+        <p>工作日读完一句并标记完成就能打卡。双击英文单词可查释义和音标，也可收藏到个人词库。</p>
+      </li>
+    </ol>
+  </section>
+  <section class="home-panel home-feedback" aria-labelledby="homeFeedback">
+    <h2 id="homeFeedback">反馈与建议</h2>
+    <p>遇到问题，或有想增加的功能，欢迎写邮件告诉我。如果反馈的是某句的朗读或翻译，附上章节和原句会更容易定位。</p>
+    <a href="mailto:rayclelee2012@gmail.com?subject=ICH%20GCP%20%E8%8B%B1%E8%AF%AD%E5%AD%A6%E4%B9%A0%E7%BD%91%E7%AB%99%E5%8F%8D%E9%A6%88">rayclelee2012@gmail.com</a>
+  </section>
+  <section class="home-panel home-sync" aria-labelledby="syncTitle">
+    <h2 id="syncTitle" tabindex="-1">跨设备同步</h2>
     <div class="sync-options">
       <section class="sync-option" aria-labelledby="syncAccountTitle">
-        <h4 id="syncAccountTitle">受邀用户 · 邮箱同步</h4>
+        <h3 id="syncAccountTitle">受邀用户 · 邮箱同步</h3>
         <p>用同一个受邀邮箱登录，即可在不同设备上同步练习进度、工作日打卡和个人词库。</p>
         <p id="syncMessage" role="status" hidden></p>
         <div class="controls">
@@ -15,7 +56,7 @@
         </div>
       </section>
       <section id="guestBackup" class="sync-option" aria-labelledby="guestBackupTitle">
-        <h4 id="guestBackupTitle">未登录 · 手动备份与恢复</h4>
+        <h3 id="guestBackupTitle">未登录 · 手动备份与恢复</h3>
         <p><strong>学习记录只保存在当前浏览器。</strong>换设备、换浏览器或清除浏览器数据前，请先下载备份。</p>
         <ol class="backup-steps">
           <li>
@@ -25,7 +66,7 @@
           </li>
           <li>
             <strong>在新浏览器导入</strong>
-            <p>打开本站的「学习任务」，选择刚才下载的文件。导入会保留并合并已有记录。</p>
+            <p>打开本站首页的「跨设备同步」，选择刚才下载的文件。导入会保留并合并已有记录。</p>
             <button id="backupImport" class="secondary">导入学习记录</button>
             <input id="backupFile" type="file" accept=".json,application/json" hidden>
           </li>
@@ -35,6 +76,9 @@
       </section>
     </div>
   </section>
+</section>
+<div class="intro" id="lessonIntro" hidden><div id="chapterHome"></div></div><div class="stats" id="studyStats" hidden><div><strong id="done">0</strong><span>已完成句子</span></div><div><strong id="count">0</strong><span>累计练习</span></div><div><strong id="savedWordCount">0</strong><span>已收藏词汇</span></div></div><section id="read" class="view" hidden><div class="section-head"><div><div class="eyebrow">CURRENT LESSON · 01</div><h2 tabindex="-1">ICH E6(R3) 原文练习</h2></div><label>朗读速度 <select id="rate"><option value="0.7">0.7×</option><option value="0.85">0.85× 慢速</option><option value="1" selected>1× 自然语速</option></select></label></div><div class="lesson-meta">ICH E6(R3) · 指南正文、附件及附录</div><div class="progress-legend"><span><i></i>已练习 · 浅绿色</span><span><i class="unpracticed"></i>未练习 · 白色</span></div><div class="layout"><div><div class="toolbar"><span>官方英文原文 · 中文按需显示</span><button id="listenAll" class="text-btn">▶ 连续朗读</button><button id="stopAll" class="text-btn">停止</button></div><div id="clauses"></div><div class="source">英语原文 © ICH。来源：<a href="https://database.ich.org/sites/default/files/ICH_E6%28R3%29_Step4_FinalGuideline_2025_0106.pdf" target="_blank" rel="noopener noreferrer">ICH E6(R3) 正式版（2025-01-06）</a>、<a href="https://database.ich.org/sites/default/files/ICH_E6%28R3%29_Annex%202_Guideline_Step%204_2026_0603_0.pdf" target="_blank" rel="noopener noreferrer">附件 2 正式版（2026-06-03）</a>。原文已按练习需要分段，表格请核对原版版式。<br>中文为非官方学习译文，部分内容由机器翻译，仅供学习参考。</div></div><section class="practice" tabindex="0" aria-label="朗读练习与检查结果，可上下滚动"><div class="eyebrow">YOUR READING CORNER</div><h2>一句一句，练到自然。</h2><p id="selectedLabel"></p><blockquote id="target" lang="en"></blockquote><p class="note word-lookup-hint">双击英文单词可查释义、听发音并收藏。</p><div class="practice-actions"><button id="model" class="secondary">▶ 听示范</button><button id="record" class="primary">● 开始录音</button></div><div id="micStatus" role="status" aria-live="polite">录音保留在本次页面中，可回放或下载。</div><audio id="audio" controls hidden></audio><a id="download" hidden>下载录音</a><label class="input-label" for="transcript">朗读识别文字 / 手动输入</label><textarea id="transcript" placeholder="支持语音识别的浏览器会自动填入；也可以输入你实际读出的文字。"></textarea><button id="check" class="secondary full">检查漏词与用词</button><div id="feedback" role="status" aria-live="polite"></div><div id="oralCoach"></div><button id="analyzeRhythm" class="secondary full" hidden>分析录音节奏</button><div id="rhythmFeedback" role="status" aria-live="polite"></div><button id="complete" class="text-btn full">✓ 标记本句已完成</button><p class="note">文字对比可辅助发现漏读、重复与用词差异，不提供音素、重音或语调评分。语音识别可能使用浏览器的在线服务；录音需允许麦克风。</p></section></div></section><section id="words" class="view" hidden><h2 tabindex="-1">个人词库</h2><div id="savedWordGrid" class="saved-word-grid"></div></section><section id="tasks" class="view" hidden>
+  <h2 tabindex="-1">学习任务</h2>
   <section class="task-panel" aria-labelledby="taskCheckinTitle">
     <h3 id="taskCheckinTitle">工作日打卡</h3>
     <p>读完一句，点「标记本句已完成」即可打卡。录音成功或提交文字检查也计入打卡。每天计一次，阅读时长不限。</p>
@@ -57,4 +101,4 @@
     </div>
     <ul id="taskProgressList" class="task-progress-list"></ul>
   </section>
-</section><footer><span>ICH GCP 英语朗读与学习</span><span>Small steps. Clearer communication.</span></footer><div id="wordLookup" class="word-lookup" role="region" aria-label="单词查询" hidden></div><div id="toast" role="status" aria-live="polite"></div></main><script src="guide-data.js"></script><script src="guide-translation.js"></script><script src="app.js"></script><script src="coach.js"></script><script>renderOralCoach();</script><script src="workspace.js"></script><script src="word-lookup.js"></script><script src="tasks.js"></script><script src="study-sync.js?v=2"></script></body></html>
+</section><footer><span>ICH GCP 英语朗读与学习</span><span>Small steps. Clearer communication.</span></footer><div id="wordLookup" class="word-lookup" role="region" aria-label="单词查询" hidden></div><div id="toast" role="status" aria-live="polite"></div></main><script src="guide-data.js"></script><script src="guide-translation.js"></script><script src="app.js?v=3"></script><script src="coach.js"></script><script>renderOralCoach();</script><script src="workspace.js"></script><script src="word-lookup.js"></script><script src="tasks.js?v=3"></script><script src="study-sync.js?v=3"></script></body></html>

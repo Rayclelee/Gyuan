@@ -38,6 +38,24 @@ function taskWeek(date, offset) {
   });
 }
 
+function renderHomeEncouragement() {
+  const today = studyDate();
+  const total = taskWeek(today, 0).filter(day => checkins.includes(studyDateKey(day))).length;
+  let message = '今天读一句就好。听一遍，再按自己的节奏读出来。';
+  if (total === 5) {
+    message = '本周 5 个工作日都打卡了！你已经给自己留出了 5 次开口练习的机会。';
+  } else if (checkins.includes(studyDateKey(today))) {
+    message = '今天已打卡，做得好！本周已经练习 ' + total + ' 个工作日。每次开口，都在积累。';
+  } else if (!isWeekday(today)) {
+    message = total
+      ? '本周已打卡 ' + total + ' 天，做得好！周末也可以听一句，或按自己的节奏休息。'
+      : '周末可以轻松听一句。工作日读完一句并标记完成，就能打卡。';
+  } else if (total) {
+    message = '本周已打卡 ' + total + ' 天。今天有空时，再读一句就好。';
+  }
+  $('homeCheckinMessage').textContent = message;
+}
+
 function renderCheckins() {
   const today = studyDate();
   const todayKey = studyDateKey(today);
@@ -117,3 +135,4 @@ $('taskProgressScope').onchange = renderTaskProgress;
 $('taskOnlyUnlearned').onchange = renderTaskProgress;
 $('taskPrevWeek').onclick = () => { weekOffset--; renderCheckins(); };
 $('taskNextWeek').onclick = () => { if (weekOffset < 0) weekOffset++; renderCheckins(); };
+renderHomeEncouragement();

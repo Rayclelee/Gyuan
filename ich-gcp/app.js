@@ -58,7 +58,18 @@ let current=sentences[0],recorder,stream,recognition,recordUrl,busy=false,active
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function button(text,fn,cls='text-btn'){const e=el('button',cls,text);e.type='button';e.onclick=fn;return e}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3200)}
-function save(){try{if(typeof scheduleSync !== 'function' || !scheduleSync())localStorage.setItem('gcp-studio-v1',JSON.stringify(state))}catch{toast('浏览器未能保存进度；本次仍可继续练习。')}stats();updatePracticeColors();if(typeof updateWorkspaceStatus==='function')updateWorkspaceStatus();if(!$('tasks').hidden)renderTasks()}
+function save(){
+  try {
+    if (typeof scheduleSync !== 'function' || !scheduleSync()) localStorage.setItem('gcp-studio-v1',JSON.stringify(state));
+  } catch {
+    toast('浏览器未能保存进度；本次仍可继续练习。');
+  }
+  stats();
+  updatePracticeColors();
+  if (typeof updateWorkspaceStatus === 'function') updateWorkspaceStatus();
+  renderHomeEncouragement();
+  if (!$('tasks').hidden) renderTasks();
+}
 function log(t){state.logs.unshift({text:t,time:Date.now()});state.logs=state.logs.slice(0,150);save()}
 function stats(){
   $('done').textContent=state.done.length;
@@ -196,11 +207,24 @@ function showStudyView(view) {
     else item.removeAttribute('aria-current');
   });
   $('lessonIntro').hidden = view !== 'read';
+  $('studyStats').hidden = view === 'home';
+  if (view === 'home') renderHomeEncouragement();
   if (view === 'words') renderSavedWords();
   if (view === 'tasks') renderTasks();
 }
 
-document.querySelectorAll('[data-view]').forEach(item => {
-  item.onclick = () => showStudyView(item.dataset.view);
+document.querySelectorAll('[data-view], [data-study-open]').forEach(item => {
+  item.onclick = event => {
+    if (item.matches('a') && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
+    const view = item.dataset.view || item.dataset.studyOpen;
+    showStudyView(view);
+    window.scrollTo(0, 0);
+    $(view).querySelector('h1, h2').focus({preventScroll:true});
+  };
 });
+$('tryHomeSentence').onclick = () => {
+  const example = sentences.find(sentence => sentence.id === '10-0');
+  if (example) openReadingTask(example.chapter, example);
+};
 window.addEventListener('pagehide',()=>{stopRecording();stream?.getTracks().forEach(t=>t.stop());stopSpeech()});selectSentence(current);stats();
