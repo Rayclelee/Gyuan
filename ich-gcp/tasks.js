@@ -28,6 +28,13 @@ function recordStudyDay(now = new Date()) {
   return true;
 }
 
+function makeUpStudyDay(day) {
+  const key = studyDateKey(day);
+  if (key >= studyDateKey(studyDate()) || !recordStudyDay(day)) return;
+  save();
+  $('taskDay-' + key)?.focus({preventScroll:true});
+}
+
 function taskWeek(date, offset) {
   const monday = new Date(date);
   monday.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7) + offset * 7);
@@ -72,9 +79,16 @@ function renderCheckins() {
     const key = studyDateKey(day);
     const checked = checkins.includes(key);
     const row = el('li', checked ? 'task-day checked' : 'task-day');
+    row.id = 'taskDay-' + key;
+    if (checked) row.tabIndex = -1;
     if (key === todayKey) row.setAttribute('aria-current', 'date');
     row.append(el('strong', '', weekdays[index] + (key === todayKey ? ' · 今天' : '')),
       el('span', '', key.slice(5)), el('span', '', checked ? '✓ 已打卡' : key > todayKey ? '未到日期' : key === todayKey ? '待打卡' : '未打卡'));
+    if (!checked && key < todayKey) {
+      const makeUp = button('补打卡', () => makeUpStudyDay(day), 'secondary');
+      makeUp.setAttribute('aria-label', '补打卡 ' + key);
+      row.append(makeUp);
+    }
     return row;
   }));
 }
