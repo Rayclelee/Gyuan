@@ -195,7 +195,7 @@ $('record').onclick=toggleRecording;$('model').onclick=()=>{if(activeRecording){
     save();
   }
   $('complete').textContent = '✓ 本句已完成';
-  toast(firstToday ? '今天已打卡，学习进度已保存' : '学习进度已保存');
+  toast(firstToday ? '今天的练习已记录，做得好！' : '学习进度已保存');
 };
 
 function showStudyView(view) {
