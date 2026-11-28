@@ -364,7 +364,6 @@ function prepareAppleRecognition() {
 }
 
 if (appleMobileRecording) {
-  $('transcript').placeholder = '录音结束后会自动尝试识别英文。也可以手动输入你实际读出的英文。';
   $('homeRecognition').hidden = false;
   $('prepareRecognition').onclick = () => { prepareAppleRecognition().catch(() => {}); };
   import('./iphone-transcription.js?v=2').then(module => module.isRecognitionCached()).then(cached => {
