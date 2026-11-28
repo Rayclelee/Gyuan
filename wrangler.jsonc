@@ -3,6 +3,9 @@
   "name": "gyuan",
   "compatibility_date": "2026-05-31",
   "main": "./study-sync-worker.mjs",
+  "build": {
+    "command": "sh prepare-asr-assets.sh"
+  },
   "observability": {
     "enabled": true
   },
