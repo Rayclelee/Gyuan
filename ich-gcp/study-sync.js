@@ -207,7 +207,7 @@ function readStudyBackup(contents) {
   const validDate = day => {
     if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
     const date = new Date(day + 'T00:00:00Z');
-    return Number.isFinite(+date) && studyDateKey(date) === day && isWeekday(date);
+    return Number.isFinite(+date) && studyDateKey(date) === day;
   };
   if (backup?.format !== backupFormat || backup.version !== backupVersion || !data ||
       !Array.isArray(data.practiced) || !data.practiced.every(validId) ||
@@ -273,7 +273,7 @@ backupFile.onchange = async () => {
   }
   replaceProgress(merged);
   refreshProgressViews();
-  showBackupMessage('导入成功。练习进度、工作日打卡和个人词库已合并到当前浏览器。');
+  showBackupMessage('导入成功。练习进度、学习日期和个人词库已合并到当前浏览器。');
 };
 
 window.addEventListener('online', () => { if (profile && syncFailed) flushProgress(); });

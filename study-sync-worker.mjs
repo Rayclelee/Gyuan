@@ -50,8 +50,7 @@ const wordText = value => typeof value === 'string' && /^[a-z]+(?:['’-][a-z]+)
 const validDay = value => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const day = new Date(value + 'T00:00:00Z');
-  return !Number.isNaN(+day) && day.toISOString().slice(0, 10) === value &&
-    day.getUTCDay() >= 1 && day.getUTCDay() <= 5;
+  return Number.isFinite(+day) && day.toISOString().slice(0, 10) === value;
 };
 
 function mergeItems(values, incoming, valid, limit) {
