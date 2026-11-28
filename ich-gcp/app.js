@@ -54,7 +54,7 @@ function updatePracticeColors(){
   document.querySelectorAll('.sentence[data-sentence]').forEach(row=>row.classList.toggle('practiced',state.practiced.includes(row.dataset.sentence)));
 }
 
-let current=sentences[0],recorder,stream,recognition,recordUrl,busy=false,activeRecording=false,recordingSentence,recordingDate,toastTimer;
+let current=sentences[0],recordingSession,recordUrl,audioGeneration=0,busy=false,activeRecording=false,toastTimer;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function button(text,fn,cls='text-btn'){const e=el('button',cls,text);e.type='button';e.onclick=fn;return e}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3200)}
@@ -99,7 +99,7 @@ const stopSpeechButton=button('■ 停止朗读',()=>stopSpeech(),'secondary');
 const speechStatus=el('span','speech-status','示范未播放');speechStatus.setAttribute('role','status');speechStatus.setAttribute('aria-live','polite');
 playbackControls.append(pauseSpeech,stopSpeechButton,speechStatus);document.querySelector('.practice-actions').after(playbackControls);
 function updateSpeechControls(){if(speechOwner){speechOwner.textContent=speechPlaying?(speechPaused?'▶ 继续朗读':'Ⅱ 暂停朗读'):speechOwnerLabel;speechOwner.setAttribute('aria-pressed',String(speechPlaying&&!speechPaused));if(!speechPlaying)speechOwner=null}pauseSpeech.disabled=!speechPlaying;stopSpeechButton.disabled=!speechPlaying;pauseSpeech.textContent=speechPaused?'▶ 继续朗读':'Ⅱ 暂停朗读';speechStatus.textContent=speechPlaying?(speechPaused?'已暂停，可继续播放':'正在朗读'):'示范未播放'}
-function stopSpeech(){speechRun++;window.speechSynthesis?.cancel();speechPlaying=false;speechPaused=false;updateSpeechControls()}
+function stopSpeech(){speechRun++;if(speechPlaying||window.speechSynthesis?.speaking||window.speechSynthesis?.pending)window.speechSynthesis?.cancel();speechPlaying=false;speechPaused=false;updateSpeechControls()}
 updateSpeechControls();
 function toggleSpeech(text,control,idleLabel){
  if(speechOwner===control&&speechPlaying){pauseSpeech.onclick();return}
@@ -180,7 +180,7 @@ function renderClauses(available) {
 }
 function highlight(){updatePracticeColors();document.querySelectorAll('.clause').forEach(e=>e.classList.toggle('selected',e.dataset.clause===current.clause))}
 function selectSentence(s){if(busy||activeRecording){toast('请先结束当前录音。');return}stopSpeech();current=s;$('target').textContent=s.en;$('selectedLabel').textContent='当前练习 · '+s.group+(s.label===s.group?'':' · '+s.label);$('transcript').value='';$('feedback').replaceChildren();clearAudio();highlight();if(typeof renderWorkspace==='function')renderWorkspace();if(typeof renderOralCoach==='function')renderOralCoach();$('complete').textContent=state.done.includes(s.id)?'✓ 本句已完成':'✓ 标记本句已完成'}
-function clearAudio(){if(typeof analysisGeneration!=='undefined'){analysisGeneration++;lastRecordingBlob=null;clipEnd=null;$('rhythmFeedback').replaceChildren();$('analyzeRhythm').hidden=true}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}$('audio').pause();$('audio').removeAttribute('src');$('audio').hidden=true;$('download').hidden=true}
+function clearAudio(){audioGeneration++;if(typeof analysisGeneration!=='undefined'){analysisGeneration++;lastRecordingBlob=null;clipEnd=null;$('rhythmFeedback').replaceChildren();$('analyzeRhythm').hidden=true}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}const audio=$('audio');if(!audio.paused)audio.pause();audio.removeAttribute('src');audio.hidden=true;$('download').hidden=true}
 function tokens(text) {
   return text.match(/[a-z]+(?:['’][a-z]+)?/gi) || [];
 }
@@ -311,8 +311,184 @@ function check() {
     card.append(panel);
   });
 }
-async function toggleRecording(){if(busy)return;if(activeRecording){stopRecording();return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('此浏览器不支持录音，请在支持麦克风的浏览器中打开。');return}busy=true;$('record').disabled=true;$('micStatus').textContent='正在请求麦克风权限…';try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if('speechSynthesis'in window)stopSpeech();clearAudio();recordingSentence=current;recordingDate=Date.now();const chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{stream?.getTracks().forEach(t=>t.stop());if(!chunks.length){$('micStatus').textContent='没有录到声音，请重试。';return}const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});lastRecordingBlob=blob;recordUrl=URL.createObjectURL(blob);$('analyzeRhythm').hidden=false;analyzeRecording(blob);$('audio').src=recordUrl;$('audio').hidden=false;$('download').href=recordUrl;$('download').download='gcp-'+recordingSentence.clause+'-'+recordingDate+(blob.type.includes('mp4')?'.m4a':blob.type.includes('ogg')?'.ogg':'.webm');$('download').hidden=false;$('micStatus').textContent='录音完成，可回放或下载。';markPracticed(recordingSentence.id);state.attempts++;log('录音练习 · '+recordingSentence.clause)};recorder.onerror=()=>{stopRecording();toast('录音中断，请重试。')};recorder.start();activeRecording=true;$('record').textContent='■ 结束录音';$('transcript').value='';$('feedback').replaceChildren();$('micStatus').textContent='正在录音… 完成后点击“结束录音”。';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){try{recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=false;recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';$('transcript').value=text.trim()};recognition.onerror=()=>{$('micStatus').textContent='录音继续中；语音识别不可用，可在录音后手动输入文字。'};recognition.start()}catch{recognition=null}}else $('micStatus').textContent='正在录音；此浏览器不支持语音识别，可在录音后手动输入。'}catch{stream?.getTracks().forEach(t=>t.stop());$('micStatus').textContent='麦克风未能启用，请检查浏览器权限或设备。'}finally{busy=false;$('record').disabled=false}}
-function stopRecording(){if(!activeRecording)return;activeRecording=false;if(recorder?.state==='recording')recorder.stop();try{recognition?.stop()}catch{}$('record').textContent='● 开始录音'}
+const appleMobileRecording = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (appleMobileRecording) {
+  $('transcript').placeholder = '录音后可用手机英文键盘听写，或输入你实际读出的文字。';
+}
+
+function setRecordingStatus(message) {
+  $('micStatus').textContent = message;
+}
+
+function closeRecordingInput(session) {
+  session.stream?.getTracks().forEach(track => track.stop());
+  session.stream = null;
+  if (session.recognition && !session.recognitionStopped) {
+    session.recognitionStopped = true;
+    try { session.recognition.stop(); } catch {}
+  }
+}
+
+function resetRecording(session, message) {
+  if (recordingSession !== session) return;
+  recordingSession = null;
+  closeRecordingInput(session);
+  activeRecording = false;
+  busy = false;
+  $('record').disabled = false;
+  $('record').textContent = '● 开始录音';
+  setRecordingStatus(message);
+}
+
+function verifyRecordingPlayback(audio) {
+  return new Promise(resolve => {
+    const verified = () => audio.duration > 0 &&
+      (Number.isFinite(audio.duration) || audio.readyState >= 2);
+    const check = () => { if (verified()) finish(true); };
+    const failed = () => finish(false);
+    const finish = valid => {
+      clearTimeout(timeout);
+      audio.removeEventListener('loadedmetadata', check);
+      audio.removeEventListener('loadeddata', check);
+      audio.removeEventListener('error', failed);
+      resolve(valid);
+    };
+    const timeout = setTimeout(() => finish(verified()), 5000);
+    audio.addEventListener('loadedmetadata', check);
+    audio.addEventListener('loadeddata', check);
+    audio.addEventListener('error', failed);
+    audio.load();
+  });
+}
+
+async function finishRecording(session) {
+  if (recordingSession !== session) return;
+  activeRecording = false;
+  busy = true;
+  $('record').disabled = true;
+  closeRecordingInput(session);
+  if (!session.chunks.length) {
+    resetRecording(session, '这次没有录到声音。请重新录音，读几秒后再结束。');
+    return;
+  }
+
+  setRecordingStatus('正在检查录音是否可以回放…');
+  const mimeType = session.recorder.mimeType || session.chunks[0].type;
+  const blob = new Blob(session.chunks, {type:mimeType});
+  const audio = $('audio');
+  recordUrl = URL.createObjectURL(blob);
+  audio.src = recordUrl;
+  const playable = await verifyRecordingPlayback(audio);
+  if (recordingSession !== session) return;
+  if (!playable) {
+    clearAudio();
+    resetRecording(session, '这次录音没有生成可回放的声音。请重新录音，读几秒后再结束。');
+    return;
+  }
+
+  const extension = /mp4|aac/i.test(mimeType) ? '.m4a' : /ogg/i.test(mimeType) ? '.ogg' : '.webm';
+  lastRecordingBlob = blob;
+  audio.hidden = false;
+  const download = $('download');
+  download.href = recordUrl;
+  download.download = 'gcp-' + session.sentence.clause + '-' + session.started + extension;
+  download.hidden = false;
+  $('analyzeRhythm').hidden = false;
+  resetRecording(session, appleMobileRecording
+    ? '录音完成，可回放或下载。可用手机英文键盘听写，或手动输入你实际读出的英文。'
+    : '录音完成，可回放或下载。');
+  analyzeRecording(blob);
+  markPracticed(session.sentence.id);
+  state.attempts++;
+  log('录音练习 · ' + session.sentence.clause);
+}
+
+function startRecordingRecognition(session) {
+  if (appleMobileRecording) return;
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    setRecordingStatus('正在录音。你可以在录音后手动输入英文。');
+    return;
+  }
+  const generation = audioGeneration;
+  const unavailable = () => {
+    if (recordingSession === session && activeRecording) {
+      setRecordingStatus('录音继续中。自动转文字暂不可用，录音后可以手动输入英文。');
+    }
+  };
+  try {
+    const recognition = new SpeechRecognition();
+    session.recognition = recognition;
+    recognition.lang = 'en-US';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onresult = event => {
+      if (audioGeneration !== generation) return;
+      $('transcript').value = Array.from(event.results, result => result[0].transcript).join(' ').trim();
+    };
+    recognition.onerror = unavailable;
+    recognition.start();
+  } catch { unavailable(); }
+}
+
+async function toggleRecording() {
+  if (busy) return;
+  if (activeRecording) {
+    stopRecording();
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    toast('此浏览器不支持录音，请在支持麦克风的浏览器中打开。');
+    return;
+  }
+
+  busy = true;
+  $('record').disabled = true;
+  stopSpeech();
+  clearAudio();
+  const session = {sentence:current, started:Date.now(), chunks:[]};
+  recordingSession = session;
+  setRecordingStatus('正在请求麦克风权限…');
+  try {
+    session.stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    if (recordingSession !== session) {
+      closeRecordingInput(session);
+      return;
+    }
+    const options = appleMobileRecording && MediaRecorder.isTypeSupported?.('audio/mp4')
+      ? {mimeType:'audio/mp4'} : undefined;
+    const recorder = new MediaRecorder(session.stream, options);
+    session.recorder = recorder;
+    recorder.ondataavailable = event => { if (event.data.size) session.chunks.push(event.data); };
+    recorder.onstop = () => finishRecording(session);
+    recorder.onerror = () => resetRecording(session, '录音中断，请重试。');
+    recorder.start();
+    activeRecording = true;
+    busy = false;
+    $('record').disabled = false;
+    $('record').textContent = '■ 结束录音';
+    $('transcript').value = '';
+    $('feedback').replaceChildren();
+    setRecordingStatus('正在录音… 完成后点击「结束录音」。');
+    startRecordingRecognition(session);
+  } catch (error) {
+    const message = error.name === 'NotAllowedError'
+      ? '未能启用麦克风。请检查此网站的麦克风权限，再重新录音。'
+      : '无法开始录音。请确认麦克风可用，再重试。';
+    resetRecording(session, message);
+  }
+}
+
+function stopRecording() {
+  const session = recordingSession;
+  if (!activeRecording || !session) return;
+  activeRecording = false;
+  busy = true;
+  $('record').disabled = true;
+  setRecordingStatus('正在结束录音…');
+  if (session.recorder.state !== 'inactive') session.recorder.stop();
+}
 $('record').onclick=toggleRecording;$('model').onclick=()=>{if(activeRecording){toast('请先结束录音再播放示范。');return}speak(current.en)};$('check').onclick=check;$('listenAll').onclick=()=>{if(activeRecording){toast('请先结束录音。');return}if(!('speechSynthesis'in window)){toast('此浏览器不支持示范朗读。');return}speak(practiceSentences().map(s=>s.en))};$('stopAll').onclick=()=>stopSpeech();$('complete').onclick = () => {
   const firstToday = markPracticed(current.id);
   if (!state.done.includes(current.id)) {
@@ -379,4 +555,14 @@ const openHomeRecommendation = () => {
 };
 $('homeStart').onclick = $('tryHomeSentence').onclick = openHomeRecommendation;
 renderHomeRecommendation();
-window.addEventListener('pagehide',()=>{stopRecording();stream?.getTracks().forEach(t=>t.stop());stopSpeech()});selectSentence(current);stats();
+window.addEventListener('pagehide', () => {
+  const session = recordingSession;
+  if (session) {
+    if (session.recorder?.state === 'recording') session.recorder.stop();
+    clearAudio();
+    resetRecording(session, session.recorder ? '录音已中断，可以重新录制。' : '录音保留在本次页面中，可回放或下载。');
+  }
+  stopSpeech();
+});
+selectSentence(current);
+stats();
