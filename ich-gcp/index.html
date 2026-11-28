@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICH GCP 英语朗读与学习</title><link rel="stylesheet" href="style.css?v=4"><body><aside class="studio-sidebar"><a class="brand" href="./" data-study-open="home">GCP<span>/Studio</span></a><div class="eyebrow">YOUR LEARNING SPACE</div><nav aria-label="主要导航"><button class="active" data-view="home" aria-current="page">首页</button><button data-view="read">◫　原文学习</button><button data-view="tasks">✓　学习任务</button><button data-view="words">◇　个人词库</button></nav><div class="voice-settings"><label for="voice">示范声音</label><select id="voice"><option value="">正在载入英语声音…</option></select><button id="voicePreview" class="text-btn">▶ 试听声音</button><p id="voiceHint" class="note" role="status">整句连贯朗读，按原文标点自然停顿。</p></div><div class="aside-bottom">ICH E6(R3)<p>每天一点，让专业表达更自然。</p>R　Personal workspace</div></aside><main>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICH GCP 英语朗读与学习</title><link rel="stylesheet" href="style.css?v=5"><body><aside class="studio-sidebar"><a class="brand" href="./" data-study-open="home">GCP<span>/Studio</span></a><div class="eyebrow">YOUR LEARNING SPACE</div><nav aria-label="主要导航"><button class="active" data-view="home" aria-current="page">首页</button><button data-view="read">◫　原文学习</button><button data-view="tasks">✓　学习任务</button><button data-view="words">◇　个人词库</button></nav><div class="voice-settings"><label for="voice">示范声音</label><select id="voice"><option value="">正在载入英语声音…</option></select><button id="voicePreview" class="text-btn">▶ 试听声音</button><p id="voiceHint" class="note" role="status">整句连贯朗读，按原文标点自然停顿。</p></div><div class="aside-bottom">ICH E6(R3)<p>每天一点，让专业表达更自然。</p>R　Personal workspace</div></aside><main>
 <section id="home" class="view" aria-labelledby="homeTitle">
   <div class="home-hero">
     <div class="home-lead">
@@ -30,6 +30,11 @@
       <li>
         <h3>录一遍，回听检查</h3>
         <p>录下自己的朗读，回放对比。可检查漏词与用词，也可以按句段练习节奏和重音。</p>
+        <div id="homeRecognition" class="recognition-setup" hidden>
+          <p id="homeRecognitionStatus" role="status">正在检查英文识别模型…</p>
+          <progress id="homeRecognitionProgress" max="100" aria-label="英文识别文件下载进度" hidden></progress>
+          <button id="prepareRecognition" class="secondary">准备英文识别</button>
+        </div>
       </li>
       <li>
         <h3>标记完成，收藏生词</h3>
@@ -102,4 +107,4 @@
     </div>
     <ul id="taskProgressList" class="task-progress-list"></ul>
   </section>
-</section><footer><span>ICH GCP 英语朗读与学习</span><span>Small steps. Clearer communication.</span></footer><div id="wordLookup" class="word-lookup" role="region" aria-label="单词查询" hidden></div><div id="toast" role="status" aria-live="polite"></div></main><script src="guide-data.js"></script><script src="guide-translation.js"></script><script src="app.js?v=8"></script><script src="coach.js"></script><script>renderOralCoach();</script><script src="workspace.js"></script><script src="word-lookup.js"></script><script src="tasks.js?v=7"></script><script src="study-sync.js?v=5"></script></body></html>
+</section><footer><span>ICH GCP 英语朗读与学习</span><span>Small steps. Clearer communication.</span></footer><div id="wordLookup" class="word-lookup" role="region" aria-label="单词查询" hidden></div><div id="toast" role="status" aria-live="polite"></div></main><script src="guide-data.js"></script><script src="guide-translation.js"></script><script src="app.js?v=9"></script><script src="coach.js"></script><script>renderOralCoach();</script><script src="workspace.js"></script><script src="word-lookup.js"></script><script src="tasks.js?v=7"></script><script src="study-sync.js?v=5"></script></body></html>

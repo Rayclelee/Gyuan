@@ -314,8 +314,64 @@ function check() {
 }
 const appleMobileRecording = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let recognitionSetupState = 'checking';
+let recognitionPreparation;
+let recognitionPreparationController;
+
+function showRecognitionSetup(stage, progress) {
+  recognitionSetupState = stage;
+  const messages = {
+    waiting:'英文识别尚未准备。首次需要约 45 MB，可提前准备，也可等第一次录完自动加载。',
+    cached:'英文识别模型已下载并缓存。录音后会自动加载。',
+    loading:Number.isFinite(progress) ? '正在加载英文识别文件 · ' + progress + '%' : '正在加载英文识别文件…',
+    initializing:'模型文件已加载，正在启动识别引擎…',
+    ready:'英文识别已就绪。录音结束后会自动转成文字。',
+    failed:'暂时无法准备英文识别。可以重试。',
+  };
+  const working = stage === 'loading' || stage === 'initializing';
+  const indicator = $('homeRecognitionProgress');
+  indicator.hidden = stage !== 'loading' && stage !== 'initializing';
+  if (Number.isFinite(progress)) indicator.value = progress;
+  else indicator.removeAttribute('value');
+  $('homeRecognitionStatus').textContent = messages[stage];
+  const prepare = $('prepareRecognition');
+  prepare.disabled = working;
+  prepare.hidden = stage === 'ready';
+  prepare.textContent = working ? '准备中…' : stage === 'failed' ? '重试准备' : '准备英文识别';
+  if (working && transcriptionController && !transcriptionController.signal.aborted) {
+    $('transcriptionStatus').textContent = messages[stage];
+  }
+}
+
+function prepareAppleRecognition() {
+  if (!recognitionPreparation) {
+    const controller = new AbortController();
+    recognitionPreparationController = controller;
+    if (recognitionSetupState !== 'ready') showRecognitionSetup('loading');
+    recognitionPreparation = import('./iphone-transcription.js?v=2').then(async module => {
+      await module.prepareRecognition(controller.signal, showRecognitionSetup);
+      showRecognitionSetup('ready');
+      return module;
+    }).catch(error => {
+      showRecognitionSetup('failed');
+      throw error;
+    }).finally(() => {
+      recognitionPreparation = null;
+      recognitionPreparationController = null;
+    });
+  }
+  return recognitionPreparation;
+}
+
 if (appleMobileRecording) {
   $('transcript').placeholder = '录音结束后会自动尝试识别英文。也可以手动输入你实际读出的英文。';
+  $('homeRecognition').hidden = false;
+  $('prepareRecognition').onclick = () => { prepareAppleRecognition().catch(() => {}); };
+  import('./iphone-transcription.js?v=2').then(module => module.isRecognitionCached()).then(cached => {
+    if (recognitionSetupState === 'checking') showRecognitionSetup(cached ? 'cached' : 'waiting');
+  }).catch(() => {
+    if (recognitionSetupState === 'checking') showRecognitionSetup('waiting');
+  });
 }
 
 async function transcribeRecording(blob) {
@@ -334,11 +390,11 @@ async function transcribeRecording(blob) {
   status.hidden = false;
   show('正在准备转换为英文文字…');
   try {
-    const {transcribeAudio} = await import('./iphone-transcription.js?v=1');
+    const {transcribeAudio} = await prepareAppleRecognition();
     if (signal.aborted) return;
-    const text = await transcribeAudio(blob, signal, stage => show(stage === 'loading'
-      ? '首次会加载约 45 MB 的英文识别文件。录音在手机上处理，可以先回放。'
-      : '正在将这段录音转换为英文文字…'));
+    const text = await transcribeAudio(blob, signal, stage => {
+      if (stage === 'recognizing') show('正在将这段录音转换为英文文字…');
+    });
     if (signal.aborted) return;
     if (!text) throw new Error('No text recognized');
     if (transcript.value === initialText && !initialText.trim()) {
@@ -598,6 +654,7 @@ const openHomeRecommendation = () => {
 $('homeStart').onclick = $('tryHomeSentence').onclick = openHomeRecommendation;
 renderHomeRecommendation();
 window.addEventListener('pagehide', () => {
+  recognitionPreparationController?.abort();
   transcriptionController?.abort();
   const session = recordingSession;
   if (session) {

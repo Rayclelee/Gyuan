@@ -12,14 +12,31 @@ env.backends.onnx.wasm.wasmPaths = {
 env.useWasmCache = false;
 
 let recognizer;
-self.onmessage = async ({data: samples}) => {
+self.onmessage = async ({data: {prepare, samples}}) => {
   try {
     if (!recognizer) {
       self.postMessage({stage:'loading'});
+      const weights = new Set(['onnx/encoder_model_quantized.onnx', 'onnx/decoder_model_merged_quantized.onnx']);
+      let lastProgress = -1;
       recognizer = await pipeline('automatic-speech-recognition', 'onnx-community/moonshine-tiny-ONNX', {
         device:'wasm',
         dtype:'q8',
+        progress_callback(info) {
+          if (info.status === 'done' && weights.delete(info.file) && !weights.size) {
+            self.postMessage({stage:'initializing'});
+          } else if (info.status === 'progress_total' && weights.size && info.total > 0) {
+            const progress = Math.min(99, Math.floor(info.progress));
+            if (progress > lastProgress) {
+              lastProgress = progress;
+              self.postMessage({stage:'loading', progress});
+            }
+          }
+        },
       });
+    }
+    if (prepare) {
+      self.postMessage({prepared:true});
+      return;
     }
     self.postMessage({stage:'recognizing'});
 
