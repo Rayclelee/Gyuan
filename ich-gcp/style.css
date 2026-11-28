@@ -120,3 +120,5 @@
 .task-progress-row progress { display: block; min-width: 90px; width: min(100%, 280px); margin: 5px 0; accent-color: #426641; }
 .task-progress-row span { font-size: 12px; }
 .task-progress-row button { flex-shrink: 0; }
+
+#syncLogin { text-decoration: none; display: inline-block; }
