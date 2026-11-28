@@ -3,7 +3,7 @@ import { env, pipeline } from './asr-runtime/transformers.js';
 const runtime = new URL('./asr-runtime/', self.location.href);
 env.allowLocalModels = true;
 env.allowRemoteModels = false;
-env.localModelPath = new URL('models/', runtime).href;
+env.localModelPath = new URL('models/', runtime).pathname;
 env.backends.onnx.wasm.numThreads = 1;
 env.backends.onnx.wasm.wasmPaths = {
   mjs: new URL('ort-wasm-simd-threaded.mjs', runtime).href,
@@ -32,7 +32,7 @@ self.onmessage = async ({data: samples}) => {
       if (text.trim()) phrases.push(text.trim());
     }
     self.postMessage({text:phrases.join(' ')});
-  } catch {
-    self.postMessage({error:true});
+  } catch (error) {
+    self.postMessage({error:error?.message || String(error)});
   }
 };

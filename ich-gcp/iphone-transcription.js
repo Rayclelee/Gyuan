@@ -13,7 +13,7 @@ export async function transcribeAudio(blob, signal, onStage) {
     }
   }
 
-  worker ??= new Worker(new URL('./transcription-worker.js?v=1', import.meta.url), {type:'module'});
+  worker ??= new Worker(new URL('./transcription-worker.js?v=2', import.meta.url), {type:'module'});
   const currentWorker = worker;
   return new Promise((resolve, reject) => {
     const cleanup = () => {
@@ -22,15 +22,15 @@ export async function transcribeAudio(blob, signal, onStage) {
       currentWorker.removeEventListener('message', receive);
       currentWorker.removeEventListener('error', fail);
     };
-    const fail = () => {
+    const fail = cause => {
       cleanup();
       currentWorker.terminate();
       if (worker === currentWorker) worker = undefined;
-      reject(new Error('Transcription unavailable'));
+      reject(new Error(typeof cause === 'string' ? cause : cause?.message || 'Transcription unavailable'));
     };
     const receive = ({data}) => {
       if (data.stage) onStage(data.stage);
-      else if (data.error) fail();
+      else if (data.error) fail(data.error);
       else {
         cleanup();
         resolve(data.text);
