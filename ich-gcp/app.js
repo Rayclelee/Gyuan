@@ -181,10 +181,136 @@ function renderClauses(available) {
 function highlight(){updatePracticeColors();document.querySelectorAll('.clause').forEach(e=>e.classList.toggle('selected',e.dataset.clause===current.clause))}
 function selectSentence(s){if(busy||activeRecording){toast('请先结束当前录音。');return}stopSpeech();current=s;$('target').textContent=s.en;$('selectedLabel').textContent='当前练习 · '+s.group+(s.label===s.group?'':' · '+s.label);$('transcript').value='';$('feedback').replaceChildren();clearAudio();highlight();if(typeof renderWorkspace==='function')renderWorkspace();if(typeof renderOralCoach==='function')renderOralCoach();$('complete').textContent=state.done.includes(s.id)?'✓ 本句已完成':'✓ 标记本句已完成'}
 function clearAudio(){if(typeof analysisGeneration!=='undefined'){analysisGeneration++;lastRecordingBlob=null;clipEnd=null;$('rhythmFeedback').replaceChildren();$('analyzeRhythm').hidden=true}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}$('audio').pause();$('audio').removeAttribute('src');$('audio').hidden=true;$('download').hidden=true}
-function tokens(t){return(t.toLowerCase().replace(/[’]/g,"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])}
-// Levenshtein alignment keeps one inserted word from shifting all later words.
-function firstDifference(expected,actual){const a=tokens(expected),b=tokens(actual),dp=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=0;i<=a.length;i++)dp[i][0]=i;for(let j=0;j<=b.length;j++)dp[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]!==b[j-1]));let i=a.length,j=b.length,ops=[];while(i||j){if(i&&j&&a[i-1]===b[j-1]){i--;j--}else if(i&&j&&dp[i][j]===dp[i-1][j-1]+1){ops.push({type:'replace',index:i-1,expected:a[i-1],actual:b[j-1]});i--;j--}else if(i&&dp[i][j]===dp[i-1][j]+1){ops.push({type:'missing',index:i-1,expected:a[i-1]});i--}else{ops.push({type:'extra',index:i,actual:b[j-1]});j--}}return {first:ops.reverse()[0],words:a}}
-function check(){const text=$('transcript').value.trim();if(!text){toast('先录音识别，或输入你实际读出的文字。');return}if(text.length>5000){toast('请只输入当前练习句。');return}markPracticed(current.id);state.attempts++;log('文字对比 · '+current.clause);const {first,words}=firstDifference(current.en,text),card=el('div','feedback-card');$('feedback').replaceChildren(card);if(!first){card.append(el('div','','文字与原句一致。可以回听录音，继续练习流畅度。'));return}card.append(el('strong','','这次先练一个问题'),el('p','',first.type==='missing'?'可能漏读：'+first.expected:first.type==='extra'?'可能多读或重复：'+first.actual:'原词：'+first.expected+'；识别为：'+first.actual),el('p','note','识别结果可能有误，请结合回放核对。'));const phrase=words.slice(Math.max(0,first.index-2),first.index+3).join(' '),word=first.expected||words[Math.min(first.index,words.length-1)];let step=0;const stage=el('p','','① 单词：'+word);const play=button('▶ 听单词',()=>speak(step===0?word:step===1?phrase:current.en),'secondary');const next=button('下一步：短语',()=>{step++;stage.textContent=step===1?'② 短语：'+phrase:'③ 整句：'+current.en;play.textContent=step===1?'▶ 听短语':'▶ 听整句';next.textContent='下一步：整句';if(step===2)next.hidden=true},'secondary');card.append(stage,play,next)}
+function tokens(text) {
+  return text.match(/[a-z]+(?:['’][a-z]+)?/gi) || [];
+}
+
+// Align the words so a missing or extra word does not shift the rest of the sentence.
+function wordDifferences(expected, actual) {
+  const words = tokens(expected);
+  const heard = tokens(actual);
+  const normalize = word => word.toLowerCase().replace('’', "'");
+  const a = words.map(normalize);
+  const b = heard.map(normalize);
+  // Among equally short alignments, prefer keeping exact matches.
+  const editCost = Math.min(a.length, b.length) + 1;
+  const replacementCost = editCost + 1;
+  const distance = Array.from({length:a.length+1}, () => Array(b.length+1).fill(0));
+  for (let i = 0; i <= a.length; i++) distance[i][0] = i * editCost;
+  for (let j = 0; j <= b.length; j++) distance[0][j] = j * editCost;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      distance[i][j] = Math.min(
+        distance[i-1][j] + editCost, distance[i][j-1] + editCost,
+        distance[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : replacementCost),
+      );
+    }
+  }
+
+  const differences = [];
+  let i = a.length, j = b.length;
+  while (i || j) {
+    if (i && j && a[i-1] === b[j-1]) {
+      i--;
+      j--;
+    } else if (i && j && distance[i][j] === distance[i-1][j-1] + replacementCost) {
+      differences.push({type:'replace', index:i-1, expected:words[i-1], actual:heard[j-1]});
+      i--;
+      j--;
+    } else if (i && distance[i][j] === distance[i-1][j] + editCost) {
+      differences.push({type:'missing', index:i-1, expected:words[i-1]});
+      i--;
+    } else {
+      differences.push({type:'extra', index:i, actual:heard[j-1]});
+      j--;
+    }
+  }
+  return {differences:differences.reverse(), words};
+}
+
+function makeWordFeedback(issue, words, sentence) {
+  const panel = el('div', 'feedback-detail');
+  const description = issue.type === 'missing' ? '可能漏读：' + issue.expected
+    : issue.type === 'extra' ? '可能多读或重复：' + issue.actual
+    : '原词：' + issue.expected + '；识别为：' + issue.actual;
+  const word = issue.expected || words[Math.min(issue.index, words.length-1)];
+  const phrase = words.slice(Math.max(0, issue.index-2), issue.index+3).join(' ');
+  const practice = [
+    {label:'① 单词：', audio:'单词', text:word},
+    {label:'② 短语：', audio:'短语', text:phrase},
+    {label:'③ 整句：', audio:'整句', text:sentence},
+  ];
+  let step = 0;
+  const stage = el('p', '', practice[step].label + practice[step].text);
+  const play = button('▶ 听单词', () => speak(practice[step].text), 'secondary');
+  const advance = button('下一步：短语', () => {
+    step++;
+    stage.textContent = practice[step].label + practice[step].text;
+    play.textContent = '▶ 听' + practice[step].audio;
+    if (step === practice.length-1) {
+      advance.hidden = true;
+      play.focus();
+    } else {
+      advance.textContent = '下一步：' + practice[step+1].audio;
+    }
+  }, 'secondary');
+  const controls = el('div', 'controls feedback-steps');
+  controls.append(play, advance);
+  panel.append(el('p', '', description), el('p', 'note', '识别结果可能有误，请结合回放核对。'), stage, controls);
+  return panel;
+}
+
+function check() {
+  const text = $('transcript').value.trim();
+  if (!text) {
+    toast('先录音识别，或输入你实际读出的文字。');
+    return;
+  }
+  if (text.length > 5000) {
+    toast('请只输入当前练习句。');
+    return;
+  }
+  markPracticed(current.id);
+  state.attempts++;
+  log('文字对比 · ' + current.clause);
+
+  const sentence = current.en;
+  const {differences, words} = wordDifferences(sentence, text);
+  const card = el('div', 'feedback-card');
+  $('feedback').replaceChildren(card);
+  if (!differences.length) {
+    card.append(el('div', '', '文字与原句一致。可以回听录音，继续练习流畅度。'));
+    return;
+  }
+
+  const wordRow = el('div', 'controls feedback-words');
+  wordRow.setAttribute('role', 'group');
+  wordRow.setAttribute('aria-label', '点击问题单词查看检查详情');
+  card.append(wordRow);
+  let openItem;
+  differences.slice(0, 3).forEach((issue, index) => {
+    const panel = makeWordFeedback(issue, words, sentence);
+    panel.id = 'feedback-detail-' + index;
+    panel.hidden = true;
+    const trigger = button(issue.expected || issue.actual, () => {
+      const wasOpen = openItem?.trigger === trigger;
+      if (openItem) {
+        openItem.panel.hidden = true;
+        openItem.trigger.setAttribute('aria-expanded', 'false');
+      }
+      openItem = wasOpen ? undefined : {trigger, panel};
+      if (openItem) {
+        panel.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    }, 'secondary');
+    trigger.lang = 'en';
+    trigger.setAttribute('aria-controls', panel.id);
+    trigger.setAttribute('aria-expanded', 'false');
+    wordRow.append(trigger);
+    card.append(panel);
+  });
+}
 async function toggleRecording(){if(busy)return;if(activeRecording){stopRecording();return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast('此浏览器不支持录音，请在支持麦克风的浏览器中打开。');return}busy=true;$('record').disabled=true;$('micStatus').textContent='正在请求麦克风权限…';try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if('speechSynthesis'in window)stopSpeech();clearAudio();recordingSentence=current;recordingDate=Date.now();const chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{stream?.getTracks().forEach(t=>t.stop());if(!chunks.length){$('micStatus').textContent='没有录到声音，请重试。';return}const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});lastRecordingBlob=blob;recordUrl=URL.createObjectURL(blob);$('analyzeRhythm').hidden=false;analyzeRecording(blob);$('audio').src=recordUrl;$('audio').hidden=false;$('download').href=recordUrl;$('download').download='gcp-'+recordingSentence.clause+'-'+recordingDate+(blob.type.includes('mp4')?'.m4a':blob.type.includes('ogg')?'.ogg':'.webm');$('download').hidden=false;$('micStatus').textContent='录音完成，可回放或下载。';markPracticed(recordingSentence.id);state.attempts++;log('录音练习 · '+recordingSentence.clause)};recorder.onerror=()=>{stopRecording();toast('录音中断，请重试。')};recorder.start();activeRecording=true;$('record').textContent='■ 结束录音';$('transcript').value='';$('feedback').replaceChildren();$('micStatus').textContent='正在录音… 完成后点击“结束录音”。';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){try{recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=false;recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';$('transcript').value=text.trim()};recognition.onerror=()=>{$('micStatus').textContent='录音继续中；语音识别不可用，可在录音后手动输入文字。'};recognition.start()}catch{recognition=null}}else $('micStatus').textContent='正在录音；此浏览器不支持语音识别，可在录音后手动输入。'}catch{stream?.getTracks().forEach(t=>t.stop());$('micStatus').textContent='麦克风未能启用，请检查浏览器权限或设备。'}finally{busy=false;$('record').disabled=false}}
 function stopRecording(){if(!activeRecording)return;activeRecording=false;if(recorder?.state==='recording')recorder.stop();try{recognition?.stop()}catch{}$('record').textContent='● 开始录音'}
 $('record').onclick=toggleRecording;$('model').onclick=()=>{if(activeRecording){toast('请先结束录音再播放示范。');return}speak(current.en)};$('check').onclick=check;$('listenAll').onclick=()=>{if(activeRecording){toast('请先结束录音。');return}if(!('speechSynthesis'in window)){toast('此浏览器不支持示范朗读。');return}speak(practiceSentences().map(s=>s.en))};$('stopAll').onclick=()=>stopSpeech();$('complete').onclick = () => {

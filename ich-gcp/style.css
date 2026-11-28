@@ -163,6 +163,11 @@
 .home-sync .sync-option p { margin-bottom: 8px; }
 .home-sync .sync-option p:last-child { margin-bottom: 0; }
 #syncTitle { scroll-margin-top: 20px; }
+.feedback-words button, .feedback-steps button { margin-top: 0; }
+.feedback-words button { font-size: 13px; overflow-wrap: anywhere; }
+.feedback-words button[aria-expanded="true"] { background: #e1ede0; border-color: #769477; }
+.feedback-detail { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+.feedback-detail p { margin: 0 0 8px; }
 @media (max-width: 650px) {
   .home-hero, .home-guide { grid-template-columns: 1fr; }
   .studio-sidebar nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }

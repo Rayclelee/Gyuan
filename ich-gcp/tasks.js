@@ -3,6 +3,7 @@
 const dayFormatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
 });
+const completionFormatter = new Intl.NumberFormat('zh-CN', {style:'percent', maximumFractionDigits:1});
 const checkins = Array.isArray(state.studyCheckins) ? state.studyCheckins : [];
 state.studyCheckins = checkins;
 let weekOffset = 0;
@@ -110,8 +111,9 @@ function renderTaskProgress() {
     progress.max = items.length;
     progress.value = practiced;
     progress.setAttribute('aria-label', title + '的学习进度');
+    const completion = completionFormatter.format(items.length ? practiced / items.length : 0);
     summary.append(el('strong', '', title), progress,
-      el('span', '', '已练 ' + practiced + ' 句 · 未练 ' + (items.length - practiced) + ' 句'));
+      el('span', '', '已练 ' + practiced + ' 句 · 未练 ' + (items.length - practiced) + ' 句 · 完成度 ' + completion));
     const next = items.find(item => !learned.has(item.id));
     row.append(summary, button(next ? '练未学句子 →' : '复习 →', () => openReadingTask(scope, next || items[0]), 'secondary'));
     list.append(row);
