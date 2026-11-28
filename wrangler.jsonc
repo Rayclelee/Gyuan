@@ -2,13 +2,30 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gyuan",
   "compatibility_date": "2026-05-31",
+  "main": "./study-sync-worker.mjs",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/ich-gcp/sync/*"
+    ]
   },
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  "vars": {
+    "SYNC_ORIGIN": "https://gyuan.vip",
+    "ACCESS_ISSUER": "https://patient-firefly-a3c0.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": "6eda95f9e9180a26bbaec8cb719cff0cb11bd1cf0329e7de5dd6d768fbcf84da"
+  },
+  "d1_databases": [
+    {
+      "binding": "STUDY_DB",
+      "database_name": "ich-gcp-study-progress",
+      "database_id": "5b586daa-9e0d-4b23-b9cc-6866b086c2c3"
+    }
   ]
 }
