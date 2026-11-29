@@ -167,6 +167,7 @@
 .home-sync .sync-option p { margin-bottom: 8px; }
 .home-sync .sync-option p:last-child { margin-bottom: 0; }
 #syncTitle { scroll-margin-top: 20px; }
+.sentence-navigation-bottom { justify-content: flex-end; margin: 0; padding: 0; border: 0; }
 .feedback-words button, .feedback-steps button { margin-top: 0; }
 .feedback-words button { font-size: 13px; overflow-wrap: anywhere; }
 .feedback-words button[aria-expanded="true"] { background: #e1ede0; border-color: #769477; }

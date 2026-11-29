@@ -44,6 +44,14 @@ const nextSentence = button('下一句 →', () => moveSentence(1), 'secondary')
 navigation.append(prev, sentencePicker, nextSentence);
 practicePanel.prepend(navigation, playControls);
 
+const bottomNavigation = el('div', 'sentence-navigation sentence-navigation-bottom');
+bottomNavigation.setAttribute('role', 'group');
+bottomNavigation.setAttribute('aria-label', '练习区底部句子导航');
+const bottomPrev = button('← 上一句', () => moveSentence(-1, true), 'secondary');
+const bottomNext = button('下一句 →', () => moveSentence(1, true), 'secondary');
+bottomNavigation.append(bottomPrev, bottomNext);
+directory.before(bottomNavigation);
+
 const currentTranslation = el('div', 'current-translation');
 $('target').after(currentTranslation);
 const currentStatus = el('span', 'current-status');
@@ -61,10 +69,16 @@ function practiceSentences() {
   return sentencesInScope(chapter);
 }
 
-function moveSentence(direction) {
+function moveSentence(direction, returnToPractice = false) {
   const available = practiceSentences();
   const next = available[available.findIndex(s => s.id === current.id) + direction];
-  if (next) selectSentence(next);
+  if (!next) return;
+  const directoryWasOpen = directory.open;
+  selectSentence(next);
+  if (returnToPractice && current === next) {
+    practiceHeading.focus({preventScroll:true});
+    if (!directoryWasOpen) practicePanel.scrollIntoView({block:'start'});
+  }
 }
 
 function renderChapter() {
@@ -128,8 +142,8 @@ function renderWorkspace() {
   const available = practiceSentences();
   const index = available.findIndex(s => s.id === current.id);
   sentencePicker.value = current.id;
-  prev.disabled = index <= 0;
-  nextSentence.disabled = index >= available.length - 1;
+  prev.disabled = bottomPrev.disabled = index <= 0;
+  nextSentence.disabled = bottomNext.disabled = index >= available.length - 1;
   currentTranslation.replaceChildren();
   guideTranslation(currentTranslation, '中文翻译', current.zh, current.en);
   updateWorkspaceStatus();
