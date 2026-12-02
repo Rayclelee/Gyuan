@@ -24,6 +24,7 @@ const lessonGlossary = {
   have:'助动词，与过去分词构成完成时', been:'be 的过去分词',
   gcp:'药物临床试验质量管理规范', international:'国际的', ethical:'伦理的；合乎伦理的',
   scientific:'科学的', standard:'标准；规范', involve:'涉及；包括', human:'人的；人类的',
+  objective:'目的；目标',
 };
 for (const [word, , meaning] of vocabulary) lessonGlossary[word] = meaning;
 
@@ -52,12 +53,20 @@ const lessonPronunciations = {
   used:'juːzd', where:'weə', with:'wɪð',
   gcp:'ˌdʒiː siː ˈpiː', international:'ˌɪntəˈnæʃənəl', ethical:'ˈeθɪkəl',
   scientific:'ˌsaɪənˈtɪfɪk', standard:'ˈstændəd', involve:'ɪnˈvɒlv', human:'ˈhjuːmən',
+  objective:'əbˈdʒektɪv',
 };
 for (const [word, ipa] of vocabulary) lessonPronunciations[word] = ipa.slice(1, -1);
 
+function wordMeaning(word) {
+  return Object.hasOwn(lessonGlossary, word) ? lessonGlossary[word] : globalThis.studyDictionary?.[word]?.[0];
+}
+
 function wordPhonetics(word) {
-  if (!Object.hasOwn(lessonPronunciations, word)) return el('p', 'phonetic', '暂无音标');
-  return el('p', 'phonetic', '英式 /' + lessonPronunciations[word] + '/');
+  if (Object.hasOwn(lessonPronunciations, word)) {
+    return el('p', 'phonetic', '英式 /' + lessonPronunciations[word] + '/');
+  }
+  const ipa = globalThis.studyDictionary?.[word]?.[1];
+  return el('p', 'phonetic', ipa ? '音标 /' + ipa + '/' : '暂无音标');
 }
 
 const wordLibrary = Array.isArray(state.savedWords) ? state.savedWords : [];
@@ -71,7 +80,7 @@ function closeWordLookup() {
 function showWordLookup(word, sentence, anchor) {
   // Keep general vocabulary compatible with existing saved-word backups and sync.
   const entry = {word, sentenceId: sentence?.id || 'site-text'};
-  const meaning = Object.hasOwn(lessonGlossary, word) ? lessonGlossary[word] : '';
+  const meaning = wordMeaning(word);
   const heading = el('strong', '', word);
   heading.lang = 'en';
   const saved = wordLibrary.some(entry => entry.word === word);
@@ -92,7 +101,7 @@ function showWordLookup(word, sentence, anchor) {
     button('▶ 听发音', () => speak(/^(gcp|gmp)$/.test(word) ? word.toUpperCase() : word), 'secondary'),
     saveButton,
   );
-  if (!meaning || !Object.hasOwn(lessonPronunciations, word)) {
+  if (!meaning || (!Object.hasOwn(lessonPronunciations, word) && !globalThis.studyDictionary?.[word]?.[1])) {
     const dictionary = el('a', 'context', '在剑桥词典查询 ↗');
     dictionary.href = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + encodeURIComponent(word.replaceAll('’', "'"));
     dictionary.target = '_blank';
@@ -155,7 +164,7 @@ function renderSavedWords() {
     const heading = el('h3', '', word);
     heading.lang = 'en';
     card.append(heading, wordPhonetics(word), button('▶ 发音', () => speak(/^(gcp|gmp)$/.test(word) ? word.toUpperCase() : word)));
-    disclosure(card, '中文释义', Object.hasOwn(lessonGlossary, word) ? lessonGlossary[word] : '暂无中文释义', 'meaning');
+    disclosure(card, '中文释义', wordMeaning(word) || '暂无中文释义', 'meaning');
     const sentence = sentences.find(item => item.id === sentenceId);
     if (sentence) {
       card.dataset.sentence = sentence.id;
