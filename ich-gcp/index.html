@@ -41,21 +41,11 @@
         <p>读完一句并标记完成，网页会记录当天的学习。双击英文单词可查释义和音标，也可收藏到个人词库。</p>
       </li>
     </ol>
+    <p><strong>手机用户请用 <span lang="en">Chrome</span>（谷歌浏览器）打开本站。</strong> 如果你是从微信等 App 点进来的，请复制本站网址，粘贴到 Chrome 的地址栏打开，再开始练习。</p>
   </section>
   <section class="home-panel home-sync" aria-labelledby="syncTitle">
     <h2 id="syncTitle" tabindex="-1">跨设备同步</h2>
     <div class="sync-options">
-      <section class="sync-option" aria-labelledby="syncAccountTitle">
-        <h3 id="syncAccountTitle">受邀用户 · 邮箱同步</h3>
-        <p>用同一个受邀邮箱登录，即可在不同设备上同步练习进度、学习日期和个人词库。</p>
-        <p id="syncMessage" role="status" hidden></p>
-        <div class="controls">
-          <a id="syncLogin" class="secondary" href="sync/login">用受邀邮箱登录</a>
-          <button id="syncImport" class="secondary" hidden>导入本机进度、学习日期和词库到账号</button>
-          <button id="syncRetry" class="secondary" hidden>立即同步</button>
-          <button id="syncExit" class="secondary" hidden>退出云端模式</button>
-        </div>
-      </section>
       <section id="guestBackup" class="sync-option" aria-labelledby="guestBackupTitle">
         <h3 id="guestBackupTitle">未登录 · 手动备份与恢复</h3>
         <p><strong>学习记录只保存在当前浏览器。</strong>换设备、换浏览器或清除浏览器数据前，请先下载备份。</p>
@@ -74,6 +64,17 @@
         </ol>
         <p class="note">备份包含练习进度、学习日期和个人词库。录音请在练习页面单独下载。</p>
         <p id="backupMessage" class="backup-message" role="status" hidden></p>
+      </section>
+      <section class="sync-option" aria-labelledby="syncAccountTitle">
+        <h3 id="syncAccountTitle">受邀用户 · 邮箱同步</h3>
+        <p>用同一个受邀邮箱登录，即可在不同设备上同步练习进度、学习日期和个人词库。</p>
+        <p id="syncMessage" role="status" hidden></p>
+        <div class="controls">
+          <a id="syncLogin" class="secondary" href="sync/login">用受邀邮箱登录</a>
+          <button id="syncImport" class="secondary" hidden>导入本机进度、学习日期和词库到账号</button>
+          <button id="syncRetry" class="secondary" hidden>立即同步</button>
+          <button id="syncExit" class="secondary" hidden>退出云端模式</button>
+        </div>
       </section>
     </div>
   </section>
