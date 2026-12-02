@@ -56,6 +56,7 @@ function updatePracticeColors(){
 
 let current=sentences[0],recordingSession,recordUrl,audioGeneration=0,busy=false,activeRecording=false,toastTimer;
 let transcriptionController;
+let lastRecordingBlob = null;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function button(text,fn,cls='text-btn'){const e=el('button',cls,text);e.type='button';e.onclick=fn;return e}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3200)}
@@ -181,7 +182,7 @@ function renderClauses(available) {
 }
 function highlight(){updatePracticeColors();document.querySelectorAll('.clause').forEach(e=>e.classList.toggle('selected',e.dataset.clause===current.clause))}
 function selectSentence(s){if(busy||activeRecording){toast('请先结束当前录音。');return}stopSpeech();current=s;$('target').textContent=s.en;$('selectedLabel').textContent='当前练习 · '+s.group+(s.label===s.group?'':' · '+s.label);$('transcript').value='';$('feedback').replaceChildren();clearAudio();highlight();if(typeof renderWorkspace==='function')renderWorkspace();if(typeof renderOralCoach==='function')renderOralCoach();$('complete').textContent=state.done.includes(s.id)?'✓ 本句已完成':'✓ 标记本句已完成'}
-function clearAudio(){audioGeneration++;transcriptionController?.abort();$('transcriptionStatus').hidden=true;$('transcriptionRetry').hidden=true;if(typeof analysisGeneration!=='undefined'){analysisGeneration++;lastRecordingBlob=null;clipEnd=null;$('rhythmFeedback').replaceChildren();$('analyzeRhythm').hidden=true}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}const audio=$('audio');if(!audio.paused)audio.pause();audio.removeAttribute('src');audio.hidden=true;$('download').hidden=true}
+function clearAudio(){audioGeneration++;transcriptionController?.abort();lastRecordingBlob=null;$('transcriptionStatus').hidden=true;$('transcriptionRetry').hidden=true;if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}const audio=$('audio');if(!audio.paused)audio.pause();audio.removeAttribute('src');audio.hidden=true;$('download').hidden=true}
 function tokens(text) {
   return text.match(/[a-z]+(?:['’][a-z]+)?/gi) || [];
 }
@@ -492,10 +493,8 @@ async function finishRecording(session) {
   download.href = recordUrl;
   download.download = 'gcp-' + session.sentence.clause + '-' + session.started + extension;
   download.hidden = false;
-  $('analyzeRhythm').hidden = false;
   resetRecording(session, '录音完成，可回放或下载。');
   if (appleMobileRecording) transcribeRecording(blob);
-  analyzeRecording(blob);
   markPracticed(session.sentence.id);
   state.attempts++;
   log('录音练习 · ' + session.sentence.clause);

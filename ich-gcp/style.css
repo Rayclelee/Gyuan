@@ -53,7 +53,7 @@
 .progress-legend i{display:inline-block;width:13px;height:13px;border:1px solid #c7dbc2;border-radius:3px;background:#e8f2e6}
 .progress-legend .unpracticed{background:#fff;border-color:#dce2d8}
 
-#oralCoach,#rhythmFeedback:not(:empty){border-top:1px solid #d6dfcf;margin-top:20px;padding-top:16px}#oralCoach h3,#rhythmFeedback h3{font-size:15px;font-weight:600}#oralCoach p,#rhythmFeedback p{font-size:12px;line-height:1.9}.oral-marked{background:#fafcf7;padding:12px;border-radius:7px;font-family:Georgia,serif}.oral-marked strong{color:#1c593b}.pause-mark{color:#ab7535;font-weight:bold}.oral-step{font-weight:600;color:#456c3c}.oral-phrase{font-family:Georgia,serif}.sound-tips{margin-top:18px;font-size:12px}.sound-tips summary{cursor:pointer;color:#496b40}.sound-tip{padding:12px 0;border-bottom:1px solid #d6dfcf}#oralCoach .note,#rhythmFeedback .note{font-size:10px}
+#oralCoach{border-top:1px solid #d6dfcf;margin-top:20px;padding-top:16px}#oralCoach h3{font-size:15px;font-weight:600}#oralCoach p{font-size:12px;line-height:1.9}.oral-marked{background:#fafcf7;padding:12px;border-radius:7px;font-family:Georgia,serif}.oral-marked strong{color:#1c593b}.pause-mark{color:#ab7535;font-weight:bold}.oral-step{font-weight:600;color:#456c3c}.oral-phrase{font-family:Georgia,serif}.sound-tips{margin-top:18px;font-size:12px}.sound-tips summary{cursor:pointer;color:#496b40}.sound-tip{padding:12px 0;border-bottom:1px solid #d6dfcf}#oralCoach .note{font-size:10px}
 
 /* Unified sentence workspace: no narrow, independently scrolling sidebar. */
 .layout{display:flex;flex-direction:column;gap:22px;max-width:1100px;margin-inline:auto}
@@ -62,7 +62,7 @@
 .practice h2{font-size:24px}.practice #target{font-size:25px;line-height:1.8;margin:20px 0 10px;max-width:960px}
 .practice-actions{max-width:560px;margin-top:22px}.practice-actions button{font-size:13px;padding:14px}
 .practice textarea{min-height:125px;font-size:14px}.practice .input-label{font-size:12px}.practice>.full{max-width:560px;display:block}.practice audio{max-width:650px;display:block}.practice audio[hidden]{display:none}
-#oralCoach,#rhythmFeedback,#feedback{max-width:960px}#oralCoach p,#rhythmFeedback p{font-size:14px}.oral-marked{font-size:18px!important;padding:18px}.oral-phrase{font-size:18px!important}
+#oralCoach,#feedback{max-width:960px}#oralCoach p{font-size:14px}.oral-marked{font-size:18px!important;padding:18px}.oral-phrase{font-size:18px!important}
 .sentence-navigation{display:flex;align-items:center;gap:12px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}.sentence-navigation select{flex:1;min-width:0;margin:0;padding:12px;font-size:12px}.sentence-navigation button{white-space:nowrap}.sentence-navigation button:disabled{opacity:.4;cursor:default}
 .current-status{font-size:11px;color:#5b7950;display:block;margin-top:-6px}.current-translation{margin-bottom:18px}.current-translation .text-btn{font-size:12px}
 .lesson-directory{width:100%;border:1px solid var(--line);border-radius:10px;background:#fafbf8;padding:18px 22px}.lesson-directory>summary{cursor:pointer;font-size:13px;color:#56704b}.lesson-directory>div{padding-top:22px}.lesson-directory .clause{padding:20px}.lesson-directory .english{font-size:17px}
