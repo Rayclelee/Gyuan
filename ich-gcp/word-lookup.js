@@ -11,7 +11,7 @@ const lessonGlossary = {
   respectively:'分别', maintain:'保持；维持', appropriate:'适当的',
   investigational:'试验用的', products:'产品；此处指试验用药品', product:'产品；此处指试验用药品',
   manufactured:'生产；制造', accordance:'一致；符合（in accordance with：按照）',
-  good:'良好的（此处为 GMP 全称的一部分）', manufacturing:'生产；制造',
+  good:'良好的；符合要求的', manufacturing:'生产；制造',
   practice:'规范；实践', gmp:'药品生产质量管理规范', standards:'标准',
   managed:'管理', specifications:'质量标准；规格', trial:'试验', protocol:'试验方案',
   measures:'措施', place:'位置（in place：已落实）', ensure:'确保', provided:'提供',
@@ -22,6 +22,8 @@ const lessonGlossary = {
   be:'是；也用于构成被动语态', they:'他们；此处指申办者和研究者',
   their:'他们的；各方的', its:'它的', that:'引出后面的从句', where:'在……情况下',
   have:'助动词，与过去分词构成完成时', been:'be 的过去分词',
+  gcp:'药物临床试验质量管理规范', international:'国际的', ethical:'伦理的；合乎伦理的',
+  scientific:'科学的', standard:'标准；规范', involve:'涉及；包括', human:'人的；人类的',
 };
 for (const [word, , meaning] of vocabulary) lessonGlossary[word] = meaning;
 
@@ -48,6 +50,8 @@ const lessonPronunciations = {
   tasks:'tɑːsks', that:'ðæt', the:'ðə', their:'ðeə', they:'ðeɪ', to:'tuː',
   transfer:'trænsˈfɜː', transferred:'trænsˈfɜːd', trial:'ˈtraɪəl', trials:'ˈtraɪəlz',
   used:'juːzd', where:'weə', with:'wɪð',
+  gcp:'ˌdʒiː siː ˈpiː', international:'ˌɪntəˈnæʃənəl', ethical:'ˈeθɪkəl',
+  scientific:'ˌsaɪənˈtɪfɪk', standard:'ˈstændəd', involve:'ɪnˈvɒlv', human:'ˈhjuːmən',
 };
 for (const [word, ipa] of vocabulary) lessonPronunciations[word] = ipa.slice(1, -1);
 
@@ -59,22 +63,21 @@ function wordPhonetics(word) {
 const wordLibrary = Array.isArray(state.savedWords) ? state.savedWords : [];
 state.savedWords = wordLibrary;
 const lookup = $('wordLookup');
-let activeWord;
 
 function closeWordLookup() {
   lookup.hidden = true;
-  activeWord = null;
 }
 
 function showWordLookup(word, sentence, anchor) {
-  activeWord = {word, sentenceId: sentence.id};
+  // Keep general vocabulary compatible with existing saved-word backups and sync.
+  const entry = {word, sentenceId: sentence?.id || 'site-text'};
   const meaning = Object.hasOwn(lessonGlossary, word) ? lessonGlossary[word] : '';
   const heading = el('strong', '', word);
   heading.lang = 'en';
   const saved = wordLibrary.some(entry => entry.word === word);
   const saveButton = button(saved ? '✓ 已收藏' : '收藏到个人词库', () => {
     if (!wordLibrary.some(entry => entry.word === word)) {
-      wordLibrary.push(activeWord);
+      wordLibrary.push(entry);
       save();
       renderSavedWords();
     }
@@ -86,9 +89,17 @@ function showWordLookup(word, sentence, anchor) {
     heading,
     wordPhonetics(word),
     el('p', '', meaning || '暂无中文释义'),
-    button('▶ 听发音', () => speak(word === 'gmp' ? 'GMP' : word), 'secondary'),
+    button('▶ 听发音', () => speak(/^(gcp|gmp)$/.test(word) ? word.toUpperCase() : word), 'secondary'),
     saveButton,
   );
+  if (!meaning || !Object.hasOwn(lessonPronunciations, word)) {
+    const dictionary = el('a', 'context', '在剑桥词典查询 ↗');
+    dictionary.href = 'https://dictionary.cambridge.org/dictionary/english-chinese-simplified/' + encodeURIComponent(word.replaceAll('’', "'"));
+    dictionary.target = '_blank';
+    dictionary.rel = 'noopener noreferrer';
+    lookup.append(el('p'));
+    lookup.lastElementChild.append(dictionary);
+  }
   lookup.hidden = false;
   const maxX = Math.max(8, document.documentElement.clientWidth - lookup.offsetWidth - 8);
   lookup.style.left = Math.min(Math.max(8, anchor.left), maxX) + 'px';
@@ -98,17 +109,30 @@ function showWordLookup(word, sentence, anchor) {
 }
 
 document.addEventListener('dblclick', event => {
-  const source = event.target.closest('#target, #clauses .english');
-  if (!source) return;
-  const selection = window.getSelection();
-  if (!selection?.rangeCount) return;
-  const range = selection.getRangeAt(0);
-  if (!source.contains(range.commonAncestorContainer)) return;
-  const word = selection.toString().trim().toLowerCase();
-  if (!/^[a-z]+(?:['’-][a-z]+)*$/.test(word)) return;
-  const sentence = source.id === 'target' ? current
-    : sentences.find(item => item.id === source.closest('[data-sentence]')?.dataset.sentence);
-  if (sentence) showWordLookup(word, sentence, range.getBoundingClientRect());
+  const target = event.target;
+  if (!(target instanceof Element) || target.closest('#wordLookup, input, select')) return;
+  let source = target;
+  let text;
+  let anchor = {left:event.clientX, top:event.clientY, bottom:event.clientY};
+  if (target instanceof HTMLTextAreaElement) {
+    text = target.value.slice(target.selectionStart, target.selectionEnd);
+  } else {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0);
+    const node = range.commonAncestorContainer;
+    source = node instanceof Element ? node : node.parentElement;
+    if (!source || (!target.contains(source) && !source.contains(target))) return;
+    text = selection.toString();
+    anchor = range.getBoundingClientRect();
+  }
+  const word = text.trim().toLowerCase();
+  if (word.length > 120 || !/^[a-z]+(?:['’-][a-z]+)*$/.test(word)) return;
+  const sentenceId = source.closest('[data-sentence]')?.dataset.sentence;
+  const sentence = sentenceId ? sentences.find(item => item.id === sentenceId)
+    : source.closest('#homeExcerptText') ? nextUnpracticedSentence()
+    : source.closest('.practice') ? current : undefined;
+  showWordLookup(word, sentence, anchor);
 });
 document.addEventListener('pointerdown', event => {
   if (!lookup.contains(event.target)) closeWordLookup();
@@ -123,17 +147,20 @@ function renderSavedWords() {
   const grid = $('savedWordGrid');
   grid.replaceChildren();
   if (!wordLibrary.length) {
-    grid.append(el('p', 'subtle', '双击英文原文中的单词，即可查释义并收藏到这里。'));
+    grid.append(el('p', 'subtle', '在本站双击英文单词，即可查释义并收藏到这里。'));
     return;
   }
   for (const {word, sentenceId} of wordLibrary) {
     const card = el('article', 'word-card');
     const heading = el('h3', '', word);
     heading.lang = 'en';
-    card.append(heading, wordPhonetics(word), button('▶ 发音', () => speak(word === 'gmp' ? 'GMP' : word)));
+    card.append(heading, wordPhonetics(word), button('▶ 发音', () => speak(/^(gcp|gmp)$/.test(word) ? word.toUpperCase() : word)));
     disclosure(card, '中文释义', Object.hasOwn(lessonGlossary, word) ? lessonGlossary[word] : '暂无中文释义', 'meaning');
     const sentence = sentences.find(item => item.id === sentenceId);
-    if (sentence) card.append(el('div', 'context', 'GCP 原句 · ' + sentence.label), el('blockquote', '', sentence.en));
+    if (sentence) {
+      card.dataset.sentence = sentence.id;
+      card.append(el('div', 'context', 'GCP 原句 · ' + sentence.label), el('blockquote', '', sentence.en));
+    }
     const actions = el('div', 'review-actions controls');
     actions.append(
       button('取消收藏', () => {
