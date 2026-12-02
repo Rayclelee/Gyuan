@@ -159,6 +159,14 @@
 .home-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; padding-inline-start: 22px; margin: 14px 0 0; }
 .home-guide li::marker { color: #355d3d; font-weight: 700; }
 .home-guide h3, .home-sync h3 { margin: 0 0 5px; font-size: 14px; }
+.home-guide-tip {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: #f4f7f0;
+  border: 1px solid #dce6d8;
+  border-radius: 8px;
+}
+.home-guide-tip p + p { margin-top: 6px; }
 .recognition-setup { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .recognition-setup p { font-size: 12px; color: #456152; }
 .recognition-setup progress { display: block; width: 100%; max-width: 230px; margin-top: 5px; accent-color: var(--green); }
