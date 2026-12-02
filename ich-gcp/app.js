@@ -289,7 +289,7 @@ function check() {
   wordRow.setAttribute('aria-label', '点击问题单词查看检查详情');
   card.append(wordRow);
   let openItem;
-  differences.slice(0, 3).forEach((issue, index) => {
+  differences.forEach((issue, index) => {
     const panel = makeWordFeedback(issue, words, sentence);
     panel.id = 'feedback-detail-' + index;
     panel.hidden = true;
@@ -398,7 +398,7 @@ async function transcribeRecording(blob) {
     if (!text) throw new Error('No text recognized');
     if (transcript.value === initialText && !initialText.trim()) {
       transcript.value = text;
-      show('已填入识别文字。可以核对后点击「检查漏词与用词」。');
+      show('已填入识别文字。可以核对后点击「Recording check」。');
     } else {
       show('录音识别完成，输入框保留你已填写的文字。');
     }
