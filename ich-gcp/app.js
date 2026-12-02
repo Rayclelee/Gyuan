@@ -399,7 +399,7 @@ async function transcribeRecording(blob) {
     if (!text) throw new Error('No text recognized');
     if (transcript.value === initialText && !initialText.trim()) {
       transcript.value = text;
-      show('已填入识别文字。可以核对后点击「Recording check」。');
+      show('已填入识别文字。可以核对后点击「Check my reading」。');
     } else {
       show('录音识别完成，输入框保留你已填写的文字。');
     }
