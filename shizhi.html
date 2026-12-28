@@ -4,9 +4,10 @@
 @media(max-width:760px){nav{height:auto;padding:16px 0;flex-wrap:wrap;gap:12px}label{width:100%}input{flex:1}main{padding:24px 0 60px}.feature,section{grid-template-columns:1fr}.art{min-height:0;height:195px}aside{gap:6px;margin-top:26px}aside h2{width:100%;margin-bottom:8px}aside button{padding:5px 10px}article{font-size:17px}}
 
 main{padding-top:25px}section{gap:16px}aside{margin:18px 0}.tile{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}.tile div{padding:18px 20px}.tile h3{margin:9px 0}.tile p{font-size:15px} .tile svg{width:100%;height:auto}article h1{font-size:34px}article p{font-size:17px;line-height:1.95}article p:last-of-type{color:#64665f;font-size:14px}article h2{font-size:22px}.try{background:#e9eee7;border-radius:14px;padding:18px;margin:26px 0}.try summary{cursor:pointer;color:#235d4f;font-weight:600}.try div{margin:12px 0}article a{font-size:16px} .tile b{margin:auto 20px 20px;color:#974527;font-size:14px}h1{margin-bottom:10px;font-size:36px}nav{height:62px}nav a:first-child{font-size:21px}button{font-size:16px}#more{margin-top:28px}#more a{font-weight:bold;display:block;font-size:19px}#more{padding:17px;background:#efeee6;border-radius:12px} @media(max-width:850px){section{grid-template-columns:1fr}.tile svg{max-height:135px;object-fit:cover}nav{height:auto}main{padding-top:14px}h1{font-size:28px}article h1{font-size:27px}}
-</style>
+#cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}#cats button{background:#fff;border:1px solid #dedfd8;display:flex;align-items:center;gap:10px;border-radius:12px;padding:16px 14px;font-size:16px;text-align:left}#cats span{margin-left:auto;font:14px system-ui;opacity:.74}#cats svg{color:#ac4a2a;flex-shrink:0}#cats button:hover{border-color:#335446}#cats button[aria-pressed=true],#topics button[aria-pressed=true]{background:#23483f;color:white;border-color:#23483f}#cats button[aria-pressed=true] svg{color:#f3c081}#topics{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}#topics button,#empty button{border-radius:22px;background:#edece4;padding:6px 14px;font-size:15px}#results{font-size:20px;margin:20px 0 16px}#empty{text-align:center;padding:30px 0 50px}#cats+div[hidden]{display:none}article .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}article .crumb a{font-size:14px} @media(max-width:900px){#cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}#cats button{padding:11px 9px;font-size:14px;gap:6px}#cats svg{width:16px}#cats span{font-size:12px}}@media(max-width:350px){#cats svg{display:none}}</style>
 <header><nav><a href="#home"><svg width="33" height="33" viewBox="0 0 32 32" fill="#b94b2d"><path d="M1 7Q9 6 15 12V30Q9 24 1 25ZM31 7Q23 6 17 12V30Q23 24 31 25Z"/><circle cx="16" cy="5" r="4"/></svg>拾知</a><a href="/">主站</a><a href="#home">知识库</a><a href="#links">知识关联</a><label><svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="7" cy="7" r="5.4"/><path d="M11 11L16 16"/></svg><input type=search aria-label="搜索知识库" placeholder="搜索观点、标签或正文"></label></nav></header>
-<main><div id="home"><small>拾知　 /　沟通与表达</small><h1>从一句话开始</h1><aside><button>全部</button><button>初次见面</button><button>倾听与共情</button><button>团队反馈</button></aside><section></section><div id="more"></div><p id="empty" hidden>没有相关结果。<button>清除筛选</button></p></div><article hidden></article></main><script>const data=["⭐⭐⭐ 深度版　·　AI 与工作效率　·　2026.12.28","**检查前置（Shift Left）**　#流程改进　#减少返工　#回归测试","发现 AI 出错时，先改正结果，再追问一句：**最早到哪一步，我们就已经有足够的信息发现这个错误了？** 把检查加在那里。","## 一份旅行计划里的例子","假设你请 AI 安排三天行程，读到最后才发现，周一的重头戏是一家周一闭馆的博物馆。换掉这个景点，交通和午餐也得重新安排。","其实，选定博物馆和参观日期时，就可以核对当天的开放安排。把这一步放在规划路线之前，后面的安排就少了一次返工。","## 下次可以直接这样问 AI","“请找出这次错误最早能被发现的步骤。那时已经有哪些信息？还缺什么？请把检查写进流程，再用这次的例子验证一遍。如果资料不足，请标明待确认。”","## 怎么知道改动有用？","拿同一家博物馆试两次。已确认闭馆的日期应被拦下，已确认开放的日期应能正常排入行程。查不到开放安排时，先保留备选。","## 工作中也可以这样用","假设 AI 汇总问题清单时，把同一问题的两次更新算成了两条。等到汇报时才发现，就得重算总数、重画图表。","可以在合并表格时，先让 AI 列出重复的问题编号和每条记录的更新时间。确认同一编号确实代表同一个问题后，再按问题计数，同时保留更新记录。如果不同项目会复用编号，就把项目和编号放在一起比对。","## 哪些检查值得提前？","**看信息是否齐全，也看返工代价。** 编号是否重复，导入时就能查。图表和正文的总数是否一致，要等两者都生成后才能查。过早要求 AI 判断，可能把信息不足误判成错误。","**关联概念 · 回归测试**　把这次出错的数据留作下次测试样例，再加一组看似重复、实际不同的记录。每次改流程都跑一遍，既看旧错误有没有重现，也看新规则有没有误删正确记录。","## 来源与延伸阅读","核心观点据 2026.12.28 的 X 中文简报对宝玉的转述整理，原帖链接待补。案例、提问和验证方法为延伸示例。","[Microsoft Learn｜在生产环境中进行测试](https://learn.microsoft.com/zh-cn/devops/deliver/shift-right-test-production)　从软件测试的角度看，哪些检查必须等到真实运行环境中才能做？"]
+<main><div id="home"></div><article hidden></article></main><script>
+const data=["⭐⭐⭐ 深度版　·　AI 与工作效率　·　2026.12.28","**检查前置（Shift Left）**　#流程改进　#减少返工　#回归测试","发现 AI 出错时，先改正结果，再追问一句：**最早到哪一步，我们就已经有足够的信息发现这个错误了？** 把检查加在那里。","## 一份旅行计划里的例子","假设你请 AI 安排三天行程，读到最后才发现，周一的重头戏是一家周一闭馆的博物馆。换掉这个景点，交通和午餐也得重新安排。","其实，选定博物馆和参观日期时，就可以核对当天的开放安排。把这一步放在规划路线之前，后面的安排就少了一次返工。","## 下次可以直接这样问 AI","“请找出这次错误最早能被发现的步骤。那时已经有哪些信息？还缺什么？请把检查写进流程，再用这次的例子验证一遍。如果资料不足，请标明待确认。”","## 怎么知道改动有用？","拿同一家博物馆试两次。已确认闭馆的日期应被拦下，已确认开放的日期应能正常排入行程。查不到开放安排时，先保留备选。","## 工作中也可以这样用","假设 AI 汇总问题清单时，把同一问题的两次更新算成了两条。等到汇报时才发现，就得重算总数、重画图表。","可以在合并表格时，先让 AI 列出重复的问题编号和每条记录的更新时间。确认同一编号确实代表同一个问题后，再按问题计数，同时保留更新记录。如果不同项目会复用编号，就把项目和编号放在一起比对。","## 哪些检查值得提前？","**看信息是否齐全，也看返工代价。** 编号是否重复，导入时就能查。图表和正文的总数是否一致，要等两者都生成后才能查。过早要求 AI 判断，可能把信息不足误判成错误。","**关联概念 · 回归测试**　把这次出错的数据留作下次测试样例，再加一组看似重复、实际不同的记录。每次改流程都跑一遍，既看旧错误有没有重现，也看新规则有没有误删正确记录。","## 来源与延伸阅读","核心观点据 2026.12.28 的 X 中文简报对宝玉的转述整理，原帖链接待补。案例、提问和验证方法为延伸示例。","[Microsoft Learn｜在生产环境中进行测试](https://learn.microsoft.com/zh-cn/devops/deliver/shift-right-test-production)　从软件测试的角度看，哪些检查必须等到真实运行环境中才能做？"]
 const cards=[
 ['match','初次见面','第一次聊天，怎么找到共同点？','从一句“你也打球吗”开始，试试 MATCH 的五步对话。',[
 '## 同样是打球，喜欢的可能是两件事',
@@ -47,24 +48,39 @@ const art=[
 '<rect width="360" height="146" fill="#ecd8b7"/><path fill="#b4472c" d="M48 27h174v78H106l-32 21v-21H48Z"/><path fill="#204d46" d="M158 45h150v70h-25v18l-32-18h-93Z"/><path fill="#faf0ce" d="M158 45h64v60h-64z"/><circle cx="108" cy="69" r="8" fill="#fff"/><circle cx="266" cy="79" r="8" fill="#fff"/>',
 '<rect width="360" height="146" fill="#20483f"/><g fill="none" stroke="#a5cebc" stroke-width="7">'+[30,51,72,93].map(r=>'<circle cx="111" cy="73" r="'+r+'"/>').join('')+'</g><circle cx="111" cy="73" r="12" fill="#f8cf8a"/><path d="M267 20a53 53 0 0 0 0 106z" fill="#f9e1b8"/><circle cx="267" cy="73" r="20" fill="#db693f"/>',
 '<rect width="360" height="146" fill="#c95534"/><circle cx="144" cy="73" r="61" fill="#f8d68d"/><circle cx="216" cy="73" r="61" fill="#243c39"/><path d="M180 24a61 61 0 0 1 0 98 61 61 0 0 1 0-98" fill="#fff4d8"/>']
-let cat=0
-function filter(n){
-cat=n;let q=input.value.trim().toLowerCase()
-tabs.forEach((b,i)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',n===i)})
-let ok=(c,i)=>(!n||n===i+1)&&c.join(' ').toLowerCase().includes(q)
-$('section').innerHTML=cards.slice(0,3).map((c,i)=>ok(c,i)?'<a class="tile" href="#'+c[0]+'"><svg aria-hidden="true" viewBox="0 0 360 146" preserveAspectRatio="xMidYMid slice">'+art[i]+'</svg><div><small>'+c[1]+'</small><h3>'+c[2]+'</h3><p>'+c[3]+'</p></div><b>阅读全文</b></a>':'').join('')
-$('#more').innerHTML=ok(cards[3],3)?'<small>往期 · AI 与工作效率</small><a href="#read">'+cards[3][2]+'</a>':''
-$('#more').hidden=!$('#more').innerHTML
-$('#empty').hidden=!!$('section').innerHTML||!$('#more').hidden
+let cat=0,sub='',last='home'
+const names=['全部文章','AI 与工作效率','认知与思维','沟通与表达','学习与成长','投资与商业','健康与生活','人文与见闻']
+const icons=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M10 3l2.4 6.6L19 12l-6.6 2.4L10 21l-2.4-6.6L1 12l6.6-2.4zM19 2v6m-3-3h6','M9 17c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM9 21h6M12 17v-6','M3 4h14v11H9l-5 4v-4H3zM17 8h4v11h-2v3l-4-3h-4','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6','M12 21C-5 11 4-2 12 7c8-9 17 4 0 14z','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20']
+const group=i=>i===3?1:3,topic=i=>i===3?'流程改进':cards[i][1]
+art.push('<rect width="360" height="146" fill="#ead7b8"/><circle cx="222" cy="58" r="44" fill="#d65532"/><path d="M0 92Q100 20 184 111L360 55V146H0" fill="#32605a"/><path d="M70 146v-21h30v-21h30V83h30V62h30V41h30l70 105Z" fill="#fff1cf"/><path d="M220 41l140 92v13h-96l-74-84Z" fill="#ab4327"/>')
+home.innerHTML='<small>拾知　 /　 KNOWLEDGE PICKS</small><h1>值得再看的想法</h1><div id="cats" role="group" aria-label="知识库分类"></div><div id="topics" role="group" aria-label="二级专题"></div><h2 id="results" aria-live="polite"></h2><section></section><div id="empty" hidden><p></p><button>查看全部文章</button></div>'
+const cats=$('#cats'),topics=$('#topics')
+cats.innerHTML=names.map((n,i)=>'<button data-id="'+i+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'+n+'<span>'+cards.filter((_,j)=>!i||group(j)===i).length+'</span></button>').join('')
+function filter(){
+ const q=input.value.trim().toLowerCase()
+ const opts=[...new Set(cards.map((c,i)=>cat===group(i)?topic(i):'').filter(Boolean))]
+ cats.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',cat===i))
+ topics.hidden=!opts.length
+ topics.innerHTML=['',...opts].map(s=>'<button data-sub="'+s+'" aria-pressed="'+(sub===s)+'">'+(s||'全部专题')+'</button>').join('')
+ let count=0
+ $('section').innerHTML=cards.map((c,i)=>{
+ if((cat&&cat!==group(i))||(sub&&sub!==topic(i))||![names[group(i)],topic(i),...c].join(' ').toLowerCase().includes(q))return ''
+ count++
+ return '<a class="tile" href="#'+c[0]+'"><svg aria-hidden="true" viewBox="0 0 360 146" preserveAspectRatio="xMidYMid slice">'+art[i]+'</svg><div><small>'+names[group(i)]+' · '+topic(i)+'</small><h3>'+c[2]+'</h3><p>'+c[3]+'</p></div><b>阅读全文</b></a>'
+ }).join('')
+ $('#results').textContent=(sub||names[cat])+' · '+count+' 篇'
+ $('#empty').hidden=count>0
+ $('#empty p').textContent=q?'当前范围内没有匹配结果。':'这个分类还没有文章。'
 }
-tabs.forEach((b,i)=>b.onclick=()=>filter(i))
-$('#empty button').onclick=()=>{input.value='';filter(0)}
+cats.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=Number(b.dataset.id);sub='';input.value='';filter()}
+topics.onclick=e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.sub;filter()}
+$('#empty button').onclick=()=>{cat=0;sub='';input.value='';filter()}
 const anchor=c=>'<a href="#'+c[0]+'">'+c[2]+'</a>'
 function view(id){
 let c=cards.find(x=>x[0]===id),links=id==='links'
 home.hidden=!!c||links;article.hidden=!home.hidden
 if(!home.hidden){filter(cat)}else{
-let out='<a href="#home">返回知识库</a>'
+let out='<div class="crumb"><a href="#home">返回知识库</a>'+(c?' / <a href="#group">'+names[group(cards.indexOf(c))]+'</a> / <a href="#sub">'+topic(cards.indexOf(c))+'</a>':'')+'</div>';if(c)last=cards.indexOf(c)
 if(links)out+='<h1>知识关联</h1>'+cards.map((x,i)=>'<h2>'+anchor(x)+'</h2><p>'+['找到共同点前，先核对你听到的意思。','听清真实顾虑后，再讨论对方需要什么反馈。','把评价换成能核对的观察，再决定哪一步可以提前查。','检查流程和倾听有个共同点：在依赖一个判断前，先验证它。'][i]+'</p>').join('')
 else{
 out+='<h1>'+c[2]+'</h1><small>'+c[1]+'　·　深度阅读</small>'+c[4].map((s,i)=>s.startsWith('## ')?'<h2>'+s.slice(3)+'</h2>':'<p id="p'+(i+1)+'">'+s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\[(.*?)\]\((.*?)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')+'</p>').join('')
@@ -73,13 +89,18 @@ out+='<h2>接着读</h2><aside>'+anchor(cards[(cards.indexOf(c)+1)%4])+'</aside>
 article.innerHTML=out}
 window.scrollTo(0,0)
 }
+
+
 function render(){
-const hash=location.hash.slice(1),old=['p3','p6','p15'].includes(hash)
-if(hash==='home'){input.value='';cat=0}
-view(old?'read':hash)
-if(old)article.children[Number(hash.slice(1))+1]?.scrollIntoView()
+ const id=location.hash.slice(1),old=['p3','p6','p15'].includes(id)
+ if(id==='group'||id==='sub'){
+  if(typeof last==='number'){cat=group(last);sub=id==='sub'?topic(last):''}
+  input.value='';view('home');return
+ }
+ view(old?'read':id)
+ if(old)article.children[Number(id.slice(1))+1]?.scrollIntoView()
 }
-input.oninput=()=>{if(home.hidden){cat=0;history.replaceState(null,'','#search');view('search')}filter(cat)}
+input.oninput=()=>{if(home.hidden||input.value.trim()){cat=0;sub=''}if(home.hidden){history.replaceState(null,'','#search');view('search')}filter()}
 window.onhashchange=render
 render()
 </script></html>
