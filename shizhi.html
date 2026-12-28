@@ -2,42 +2,84 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#252b27;font:16px/1.7 system-ui,"PingFang SC",sans-serif}header{border-bottom:1px solid #deded6}nav,main{width:min(1100px,90%);margin:auto}nav,section,aside,label{display:flex;align-items:center;gap:18px}nav{height:80px}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit;background:none;border:0}button{padding:6px 0}a:hover,button:hover,.active{color:#ab4327}nav a:first-child{display:flex;align-items:center;gap:10px;font:bold 25px Georgia,serif;margin-right:auto}label{background:#eeede7;border-radius:24px;padding:8px 16px;gap:8px}input{width:175px;min-width:0;outline:none;font-size:15px}label:focus-within{outline:2px solid #bc5738}main{padding:42px 0 90px}small{font:13px/1.6 system-ui;color:#686d65;letter-spacing:1px}h1,h2,h3{font-family:"Songti SC",STSong,serif;line-height:1.35;margin:0}h1{font-size:clamp(32px,4vw,46px);margin-bottom:28px}.feature{display:grid;grid-template-columns:48% 1fr;background:#efede3;border-radius:18px;overflow:hidden}.art{width:100%;height:100%;min-height:320px}.copy{padding:clamp(22px,4vw,54px);align-self:center}.copy small,article a{color:#a43e22}.copy h2{font-size:clamp(25px,3vw,36px);margin:18px 0 12px}.copy p,.tile p{color:#565c56;margin:0 0 24px}.copy b{font-weight:500;border-bottom:1px solid;padding-bottom:4px}aside{margin:42px 0 20px;flex-wrap:wrap}aside h2{margin-right:auto}aside button{font-size:14px;padding:5px 14px;border-radius:20px}aside .active{background:#263c33;color:white}section{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}.tile{background:white;padding:24px;border:1px solid #e3e1da;border-radius:14px;transition:.2s}.tile:hover{transform:translateY(-3px);border-color:#ac684c}.tile h3{font-size:21px;margin:16px 0 8px}.tile p{margin:0;font-size:16px}.tile small{display:flex;align-items:center;gap:10px}.tile small:before{content:'';width:13px;height:13px;border-radius:50%;background:#c35938}.tile:nth-child(2) small:before{background:#d5a149;border-radius:2px}.tile:nth-child(3) small:before{background:#428272;border-radius:50% 0}article{max-width:710px;margin:auto;font-size:18px;line-height:2}article h1{margin:25px 0}article h2{margin-top:38px;font-size:25px}article p{scroll-margin-top:36px}article :target{background:#f7e6cc}article aside{border-top:1px solid #ddd;padding-top:18px;font-size:16px}article aside a{border-bottom:1px solid}article button{margin-left:auto} [hidden]{display:none!important}
 @media(max-width:760px){nav{height:auto;padding:16px 0;flex-wrap:wrap;gap:12px}label{width:100%}input{flex:1}main{padding:24px 0 60px}.feature,section{grid-template-columns:1fr}.art{min-height:0;height:195px}aside{gap:6px;margin-top:26px}aside h2{width:100%;margin-bottom:8px}aside button{padding:5px 10px}article{font-size:17px}}
+
+main{padding-top:25px}section{gap:16px}aside{margin:18px 0}.tile{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}.tile div{padding:18px 20px}.tile h3{margin:9px 0}.tile p{font-size:15px} .tile svg{width:100%;height:auto}article h1{font-size:34px}article p{font-size:17px;line-height:1.95}article p:last-of-type{color:#64665f;font-size:14px}article h2{font-size:22px}.try{background:#e9eee7;border-radius:14px;padding:18px;margin:26px 0}.try summary{cursor:pointer;color:#235d4f;font-weight:600}.try div{margin:12px 0}article a{font-size:16px} .tile b{margin:auto 20px 20px;color:#974527;font-size:14px}h1{margin-bottom:10px;font-size:36px}nav{height:62px}nav a:first-child{font-size:21px}button{font-size:16px}#more{margin-top:28px}#more a{font-weight:bold;display:block;font-size:19px}#more{padding:17px;background:#efeee6;border-radius:12px} @media(max-width:850px){section{grid-template-columns:1fr}.tile svg{max-height:135px;object-fit:cover}nav{height:auto}main{padding-top:14px}h1{font-size:28px}article h1{font-size:27px}}
 </style>
-<header><nav><a href="#home"><svg width="33" height="33" viewBox="0 0 32 32" fill="#b94b2d"><path d="M1 7Q9 6 15 12V30Q9 24 1 25ZM31 7Q23 6 17 12V30Q23 24 31 25Z"/><circle cx="16" cy="5" r="4"/></svg>拾知</a><a href="/" style="font-size:14px">主站</a><a href="#home">知识库</a><a href="#links">知识关联</a><label><svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="7" cy="7" r="5.4"/><path d="M11 11L16 16"/></svg><input type=search aria-label="搜索知识库" placeholder="搜索观点、标签或正文"></label></nav></header>
-<main><div id="home"><small>KNOWLEDGE PICKS</small><h1>值得再看的想法</h1><a class="feature" href="#read"><svg class="art" viewBox="0 0 540 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#fff" opacity=".32"/></pattern><filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter></defs>
-<path fill="#e7d6b7" d="M0 0H540V360H0Z"/><circle cx="366" cy="123" r="92" fill="#df572f"/><circle cx="366" cy="123" r="110" fill="none" stroke="#fff8df"/>
-<path d="M-20 170Q100 30 260 213T560 120V380H-20" fill="#91a595"/><path d="M-20 170Q100 30 260 213T560 120V380H-20" fill="url(#lines)"/>
-<path d="M0 217Q166 300 360 192T560 142V370H0" fill="#254e48"/>
-<path id="steps" d="M40 360V315H95V270H150V225H205V180H260V135H315V90H370L520 360Z" fill="#fff0ce"/>
-<path d="M370 90L540 198V360H364L315 135Z" fill="#b3492b"/><path d="M315 135L487 244H432L260 135ZM260 180L432 289H377L205 180ZM205 225L377 334H322L150 225ZM150 270L322 379H267L95 270Z" fill="#d69860"/>
-<path d="M78 94q15 -5 22 6q6 -12 21 -13M134 63q10 -2 16 6q6 -9 15 -9" fill="none" stroke="#243c35" stroke-width="3"/><path filter="url(#grain)" opacity=".15" d="M0 0H540V360H0Z"/></svg>
-<div class="copy"><small>精选文章　 /　 AI 与工作效率</small><h2>AI 又犯了同样的错，<br>哪一步能更早发现？</h2><p>从一间周一闭馆的博物馆说起，看看如何把检查提前，省去下一次返工。</p><b>阅读全文</b></div></a>
-<aside><h2>按主题探索</h2><button class="active">全部</button><button>AI 与效率</button><button>生活应用</button><button>质量管理</button></aside><section></section><p id="empty" hidden>没有找到相关内容。<button>清除筛选</button></p></div>
-<article hidden></article></main><script>const data=["⭐⭐⭐ 深度版　·　AI 与工作效率　·　2026.12.28","**检查前置（Shift Left）**　#流程改进　#减少返工　#回归测试","发现 AI 出错时，先改正结果，再追问一句：**最早到哪一步，我们就已经有足够的信息发现这个错误了？** 把检查加在那里。","## 一份旅行计划里的例子","假设你请 AI 安排三天行程，读到最后才发现，周一的重头戏是一家周一闭馆的博物馆。换掉这个景点，交通和午餐也得重新安排。","其实，选定博物馆和参观日期时，就可以核对当天的开放安排。把这一步放在规划路线之前，后面的安排就少了一次返工。","## 下次可以直接这样问 AI","“请找出这次错误最早能被发现的步骤。那时已经有哪些信息？还缺什么？请把检查写进流程，再用这次的例子验证一遍。如果资料不足，请标明待确认。”","## 怎么知道改动有用？","拿同一家博物馆试两次。已确认闭馆的日期应被拦下，已确认开放的日期应能正常排入行程。查不到开放安排时，先保留备选。","## 工作中也可以这样用","假设 AI 汇总问题清单时，把同一问题的两次更新算成了两条。等到汇报时才发现，就得重算总数、重画图表。","可以在合并表格时，先让 AI 列出重复的问题编号和每条记录的更新时间。确认同一编号确实代表同一个问题后，再按问题计数，同时保留更新记录。如果不同项目会复用编号，就把项目和编号放在一起比对。","## 哪些检查值得提前？","**看信息是否齐全，也看返工代价。** 编号是否重复，导入时就能查。图表和正文的总数是否一致，要等两者都生成后才能查。过早要求 AI 判断，可能把信息不足误判成错误。","**关联概念 · 回归测试**　把这次出错的数据留作下次测试样例，再加一组看似重复、实际不同的记录。每次改流程都跑一遍，既看旧错误有没有重现，也看新规则有没有误删正确记录。","## 来源与延伸阅读","核心观点据 2026.12.28 的 X 中文简报对宝玉的转述整理，原帖链接待补。案例、提问和验证方法为延伸示例。","[Microsoft Learn｜在生产环境中进行测试](https://learn.microsoft.com/zh-cn/devops/deliver/shift-right-test-production)　从软件测试的角度看，哪些检查必须等到真实运行环境中才能做？"]
-const $=s=>document.querySelector(s),home=$('#home'),article=$('article'),input=$('input'),tabs=[...document.querySelectorAll('aside button')],feature=$('.feature')
-const topics=[['让 AI 自己定位错误','一句可直接使用的提问，帮你找出最早能检查的步骤。',6,[1,2,6,7]],['先查闭馆日，再规划路线','用开放、闭馆和信息不足三种情形，检验旅行计划。',3,[3,4,5,8,9]],['回归测试与重复计数','同一问题更新两次，怎样避免多算，又不误删记录？',15,[10,11,12,13,14,15]]]
+<header><nav><a href="#home"><svg width="33" height="33" viewBox="0 0 32 32" fill="#b94b2d"><path d="M1 7Q9 6 15 12V30Q9 24 1 25ZM31 7Q23 6 17 12V30Q23 24 31 25Z"/><circle cx="16" cy="5" r="4"/></svg>拾知</a><a href="/">主站</a><a href="#home">知识库</a><a href="#links">知识关联</a><label><svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="7" cy="7" r="5.4"/><path d="M11 11L16 16"/></svg><input type=search aria-label="搜索知识库" placeholder="搜索观点、标签或正文"></label></nav></header>
+<main><div id="home"><small>拾知　 /　沟通与表达</small><h1>从一句话开始</h1><aside><button>全部</button><button>初次见面</button><button>倾听与共情</button><button>团队反馈</button></aside><section></section><div id="more"></div><p id="empty" hidden>没有相关结果。<button>清除筛选</button></p></div><article hidden></article></main><script>const data=["⭐⭐⭐ 深度版　·　AI 与工作效率　·　2026.12.28","**检查前置（Shift Left）**　#流程改进　#减少返工　#回归测试","发现 AI 出错时，先改正结果，再追问一句：**最早到哪一步，我们就已经有足够的信息发现这个错误了？** 把检查加在那里。","## 一份旅行计划里的例子","假设你请 AI 安排三天行程，读到最后才发现，周一的重头戏是一家周一闭馆的博物馆。换掉这个景点，交通和午餐也得重新安排。","其实，选定博物馆和参观日期时，就可以核对当天的开放安排。把这一步放在规划路线之前，后面的安排就少了一次返工。","## 下次可以直接这样问 AI","“请找出这次错误最早能被发现的步骤。那时已经有哪些信息？还缺什么？请把检查写进流程，再用这次的例子验证一遍。如果资料不足，请标明待确认。”","## 怎么知道改动有用？","拿同一家博物馆试两次。已确认闭馆的日期应被拦下，已确认开放的日期应能正常排入行程。查不到开放安排时，先保留备选。","## 工作中也可以这样用","假设 AI 汇总问题清单时，把同一问题的两次更新算成了两条。等到汇报时才发现，就得重算总数、重画图表。","可以在合并表格时，先让 AI 列出重复的问题编号和每条记录的更新时间。确认同一编号确实代表同一个问题后，再按问题计数，同时保留更新记录。如果不同项目会复用编号，就把项目和编号放在一起比对。","## 哪些检查值得提前？","**看信息是否齐全，也看返工代价。** 编号是否重复，导入时就能查。图表和正文的总数是否一致，要等两者都生成后才能查。过早要求 AI 判断，可能把信息不足误判成错误。","**关联概念 · 回归测试**　把这次出错的数据留作下次测试样例，再加一组看似重复、实际不同的记录。每次改流程都跑一遍，既看旧错误有没有重现，也看新规则有没有误删正确记录。","## 来源与延伸阅读","核心观点据 2026.12.28 的 X 中文简报对宝玉的转述整理，原帖链接待补。案例、提问和验证方法为延伸示例。","[Microsoft Learn｜在生产环境中进行测试](https://learn.microsoft.com/zh-cn/devops/deliver/shift-right-test-production)　从软件测试的角度看，哪些检查必须等到真实运行环境中才能做？"]
+const cards=[
+['match','初次见面','第一次聊天，怎么找到共同点？','从一句“你也打球吗”开始，试试 MATCH 的五步对话。',[
+'## 同样是打球，喜欢的可能是两件事',
+'新来的球友说：“我最近每周三都来打球。”你也打球，却不知道该怎么往下接。试着问一问，为什么是周三？也许你们真正相似的地方，是都想在忙碌的一周里，给自己留一个不用看手机的晚上。',
+'## 试着把 MATCH 用进一段对话',
+'**M · Make an offer｜先分享一点自己。** “我刚来时最怕拖累搭档，后来发现大家都挺愿意带新人的。”给对方一个能接住的话题。',
+'**A · Ask｜邀请对方开口。** “你怎么想到每周三都来？”听听他的选择，别急着往自己的故事上带。',
+'**T · Track the echo｜听出相似的感受。** 对方说：“那两个小时，谁也不会找我。”你听到的是他享受这段安静。先把它当作猜想。',
+'**C · Clarify the echo｜把猜想交给对方确认。** “听起来，能暂时离开工作对你很重要？”他也许会说：“其实我更喜欢有人陪我一起运动。”这句纠正让你更了解他。',
+'**H · Highlight the match｜说出真实的共同点。** “我也是。自己跑步很难坚持，知道有人等我，我就愿意来了。”只有确实如此时才这样说。',
+'## 什么时候停下来？','如果对方只说“刚好有空”，就让话题停在这里。聊得深入需要双方都有兴趣。下次见面，还可以从一场球聊起。','来源与边界｜根据个人笔记中的 MATCH 视频摘要整理，原视频作者和链接待补。球场对话为新拟示例。'],
+'你也打球啊！我从前每周打三次，现在换了场地……','我打球的时候最喜欢把手机放一边。你每周都来，最享受的是哪一刻？','第二种开场留出了回应空间。对方喜欢的可能是比赛、陪伴，也可能只是出汗后的轻松。'],
+['listen','倾听与共情','我真的听懂了对方吗？','对方说“我不想再开这种会了”，先别急着出主意。',[
+'## 同一句抱怨，可能有几种意思',
+'同事说：“这个会我真不想再参加了。”你顺口回道：“那你申请少参加几次吧。”对方沉默了一会儿，说：“我花了三天做分析，结果连讲的机会都没有。”',
+'你听到了“不想参加”，漏掉了他希望自己的投入被看见。要想验证自己听懂了，给对方一个能纠正你的机会。',
+'## 把倾听拆成三个动作',
+'**先听完。** 放下手机，等对方说完。听见“每次都这样”，可以轻轻接一句：“每次？”让他决定从哪里讲起。',
+'**用自己的话核对。** “你准备了好几天，会上却没轮到你讲。让你失望的主要是这一点吗？”事实和感受分开说，特别是感受，要允许对方否认。',
+'**根据回答调整。** 如果他说：“我担心的是大家没看到风险就做了决定。”就更新理解：“明白了，你最担心那条风险没有进入决策。你愿意再讲讲吗？”',
+'## 什么时候给建议？','可以问：“你想让我先听你说完，还是一起想个补充说明的办法？”如果对方已经明确问你怎么办，就可以直接讨论方案。反复复述也会让人感到被盘问。',
+'来源与边界｜根据个人笔记中的倾听、复述和澄清方法归纳，原视频标题与链接待补。会议情境为虚构示例。'],
+'你就是觉得他们不重视你，对吧？','你提到没机会发言。那次会上，最让你在意的是什么？','第一句替对方定了情绪。第二句从已知事实开始，允许他说出你没想到的原因。'],
+['feedback','团队反馈','把问题说清楚，也给人改进的机会','一句“再仔细点”很难指导修改。用具体事实说清期待。',[
+'## 一份需要退回修改的报告',
+'周五下午，你发现同事在报告里写了“全部完成”，附件却只有三项记录。你知道他最近很忙，也担心这句话会让读者误以为所有事项都已确认。你会怎么说？',
+'## Radical Candor 的两个维度',
+'Kim Scott 提出同时关注对方的处境，并直接指出需要面对的问题。可以先问自己两个问题。对方听完知道具体该改哪里吗？他能否告诉我，我可能漏看了什么？',
+'**描述观察。** “正文写的是五项全部完成。我在附件里只看到三项的记录。另两项有没有单独存放？”先弄清是资料没附齐，还是工作仍未完成。',
+'**说明影响。** “这版会用于明早的安排。如果还有两项待确认，大家需要知道该给它们留出时间。”让对方知道为什么这件事值得现在改。',
+'**商量下一步。** “如果找到了，请补上出处。如果暂时无法确认，就把两项分别标成待确认。我可以帮你找昨天的记录。四点前我们能一起核对一遍吗？”',
+'## 对方反驳时怎么办？','如果他指出完整记录在另一个附件，先承认自己漏看了，再一起判断是否需要加个索引。直接反馈也包括接受对方的纠正。涉及个人表现的讨论，尽量私下进行。',
+'来源与边界｜依据个人笔记中对 Kim Scott 的 Radical Candor 的概述整理。三步表达和案例为应用示例，并非作者原话。'],
+'总体挺好的，就是有些细节再注意一下。','我在附件里看到了三项记录，正文写了五项全部完成。可以一起核对另外两项吗？','后一句给出了核对对象，同时保留了资料可能在别处的解释。'],
+['read','AI 与工作效率','AI 又犯了同样的错，哪一步能更早发现？','检查前置 · Shift Left。先查闭馆日，再安排行程。',data.slice(1)]]
+const $=s=>document.querySelector(s),input=$('input'),home=$('#home'),article=$('article'),tabs=[...document.querySelectorAll('aside button')]
+const art=[
+'<rect width="360" height="146" fill="#ecd8b7"/><path fill="#b4472c" d="M48 27h174v78H106l-32 21v-21H48Z"/><path fill="#204d46" d="M158 45h150v70h-25v18l-32-18h-93Z"/><path fill="#faf0ce" d="M158 45h64v60h-64z"/><circle cx="108" cy="69" r="8" fill="#fff"/><circle cx="266" cy="79" r="8" fill="#fff"/>',
+'<rect width="360" height="146" fill="#20483f"/><g fill="none" stroke="#a5cebc" stroke-width="7">'+[30,51,72,93].map(r=>'<circle cx="111" cy="73" r="'+r+'"/>').join('')+'</g><circle cx="111" cy="73" r="12" fill="#f8cf8a"/><path d="M267 20a53 53 0 0 0 0 106z" fill="#f9e1b8"/><circle cx="267" cy="73" r="20" fill="#db693f"/>',
+'<rect width="360" height="146" fill="#c95534"/><circle cx="144" cy="73" r="61" fill="#f8d68d"/><circle cx="216" cy="73" r="61" fill="#243c39"/><path d="M180 24a61 61 0 0 1 0 98 61 61 0 0 1 0-98" fill="#fff4d8"/>']
 let cat=0
-function filter(i){
-cat=i
-tabs.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)})
-const q=input.value.trim().toLowerCase(),match=s=>s.toLowerCase().includes(q)
-feature.hidden=i!==0||!match(feature.textContent+data.join(''))
-$('section').innerHTML=topics.map(([name,desc,n,parts],j)=>(!i||i===j+1)&&match(name+desc+tabs[j+1].textContent+parts.map(k=>data[k]).join(''))?'<a class="tile" href="#p'+n+'"><small>'+tabs[j+1].textContent+'</small><h3>'+name+'</h3><p>'+desc+'</p></a>':'').join('')
-$('#empty').hidden=!feature.hidden||!!$('section').children.length
-$('aside h2').textContent=q?'搜索结果':'按主题探索'
+function filter(n){
+cat=n;let q=input.value.trim().toLowerCase()
+tabs.forEach((b,i)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',n===i)})
+let ok=(c,i)=>(!n||n===i+1)&&c.join(' ').toLowerCase().includes(q)
+$('section').innerHTML=cards.slice(0,3).map((c,i)=>ok(c,i)?'<a class="tile" href="#'+c[0]+'"><svg aria-hidden="true" viewBox="0 0 360 146" preserveAspectRatio="xMidYMid slice">'+art[i]+'</svg><div><small>'+c[1]+'</small><h3>'+c[2]+'</h3><p>'+c[3]+'</p></div><b>阅读全文</b></a>':'').join('')
+$('#more').innerHTML=ok(cards[3],3)?'<small>往期 · AI 与工作效率</small><a href="#read">'+cards[3][2]+'</a>':''
+$('#more').hidden=!$('#more').innerHTML
+$('#empty').hidden=!!$('section').innerHTML||!$('#more').hidden
 }
 tabs.forEach((b,i)=>b.onclick=()=>filter(i))
 $('#empty button').onclick=()=>{input.value='';filter(0)}
-function route(){
-const id=location.hash.slice(1),links=id==='links'
-article.hidden=!(links||id==='read'||/^p\d+$/.test(id));home.hidden=!article.hidden
-if(article.hidden){filter(cat);scrollTo(0,0);return}
-const top='<a href="#home">返回知识库</a>'
-const related='<aside>'+topics.map(([t,d,n])=>'<a href="#p'+n+'">'+t+'</a>').join('')+'</aside>'
-article.innerHTML=top+(links?'<h1>知识关联</h1><h2><a href="#read">检查前置 · Shift Left</a></h2><p>检查前置回答“何时查”，回归测试回答“改完后怎么知道有效”。从下面三个角度，看看它们如何配合。</p>'+topics.map(([t,d,n],i)=>'<h2><a href="#p'+n+'">'+['定位错误','应用场景','验证效果'][i]+' · '+t+'</a></h2><p>'+d+'</p>').join(''):'<h1>AI 又犯了同样的错，哪一步能更早发现？</h1>'+data.map((x,i)=>{const tag=x.startsWith('## ')?'h2':'p';return '<'+tag+' id="p'+i+'">'+x.replace(/^## /,'').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\[(.*?)\]\((.*?)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')+'</'+tag+'>'}).join('')+'<h2>关联阅读</h2>'+related+top)
-scrollTo(0,0);if(id.startsWith('p'))document.getElementById(id)?.scrollIntoView()
+const anchor=c=>'<a href="#'+c[0]+'">'+c[2]+'</a>'
+function view(id){
+let c=cards.find(x=>x[0]===id),links=id==='links'
+home.hidden=!!c||links;article.hidden=!home.hidden
+if(!home.hidden){filter(cat)}else{
+let out='<a href="#home">返回知识库</a>'
+if(links)out+='<h1>知识关联</h1>'+cards.map((x,i)=>'<h2>'+anchor(x)+'</h2><p>'+['找到共同点前，先核对你听到的意思。','听清真实顾虑后，再讨论对方需要什么反馈。','把评价换成能核对的观察，再决定哪一步可以提前查。','检查流程和倾听有个共同点：在依赖一个判断前，先验证它。'][i]+'</p>').join('')
+else{
+out+='<h1>'+c[2]+'</h1><small>'+c[1]+'　·　深度阅读</small>'+c[4].map((s,i)=>s.startsWith('## ')?'<h2>'+s.slice(3)+'</h2>':'<p id="p'+(i+1)+'">'+s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\[(.*?)\]\((.*?)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')+'</p>').join('')
+if(c[5])out+='<div class="try"><strong>换句话说</strong><div>“'+c[5]+'”</div><details><summary>看看另一种说法</summary><div>“'+c[6]+'”</div>'+c[7]+'</details></div>'
+out+='<h2>接着读</h2><aside>'+anchor(cards[(cards.indexOf(c)+1)%4])+'</aside>'}
+article.innerHTML=out}
+window.scrollTo(0,0)
 }
-input.oninput=()=>{if(home.hidden){location.hash='home';cat=0}filter(cat)}
-window.onhashchange=route;route()
+function render(){
+const hash=location.hash.slice(1),old=['p3','p6','p15'].includes(hash)
+if(hash==='home'){input.value='';cat=0}
+view(old?'read':hash)
+if(old)article.children[Number(hash.slice(1))+1]?.scrollIntoView()
+}
+input.oninput=()=>{if(home.hidden){cat=0;history.replaceState(null,'','#search');view('search')}filter(cat)}
+window.onhashchange=render
+render()
 </script></html>
